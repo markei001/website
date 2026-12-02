@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cultural Differences in Communication</title>
+<meta name="description" content="What people say and what they may mean: Gujarati, Chinese, Punjabi and Filipino communication styles. By Karanbir, Mark, Ethan and Allen.">
+<meta name="theme-color" content="#141A2C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23141A2C%22/%3E%3Crect x=%224%22 y=%2219%22 width=%2224%22 height=%227%22 rx=%221.5%22 fill=%22%2306080E%22/%3E%3Crect x=%227%22 y=%2221.5%22 width=%2218%22 height=%222%22 rx=%221%22 fill=%22%23FFD447%22/%3E%3Cpath d=%22M7 7h18a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3H13l-4 3v-3H7a3 3 0 0 1-3-3v-4a3 3 0 0 1 3-3z%22 fill=%22%23F2ECE1%22/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Young Serif"; font-style:normal; font-weight:400; font-display:swap; src:url(fonts/young-serif-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible"; font-style:normal; font-weight:400; font-display:swap; src:url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible"; font-style:normal; font-weight:700; font-display:swap; src:url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible"; font-style:italic; font-weight:400; font-display:swap; src:url(fonts/atkinson-hyperlegible-latin-400-italic.woff2) format("woff2")}
+:root{
+  --night:#141A2C;
+  --night-2:#1B2339;
+  --line:#2C3754;
+  --paper:#F2ECE1;
+  --muted:#AEB6CA;
+  --coral:#F2906F;
+  --teal:#74C7BB;
+  --cap:#FFD447;
+  --cap-bg:#06080E;
+  --panel:#F6F4F0;
+  --serif:"Young Serif", Georgia, "Times New Roman", serif;
+  --sans:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gutter:clamp(20px, 5vw, 64px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{
+  margin:0; background:var(--night); color:var(--paper);
+  font-family:var(--sans); font-size:1.125rem; line-height:1.6;
+  text-rendering:optimizeLegibility;
+}
+img{max-width:100%; height:auto; display:block}
+a{color:inherit; text-decoration-thickness:1px; text-underline-offset:3px}
+a:hover{color:var(--cap)}
+p{margin:0 0 1em}
+h1,h2,h3{font-family:var(--serif); font-weight:400; margin:0; line-height:1.08; letter-spacing:-.01em}
+:focus-visible{outline:3px solid var(--cap); outline-offset:3px; border-radius:4px}
+button{font:inherit; color:inherit; cursor:pointer}
+.sr{position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.skip{position:absolute; left:12px; top:-60px; z-index:50; background:var(--cap); color:var(--cap-bg); padding:8px 14px; border-radius:6px; font-weight:700; text-decoration:none}
+.skip:focus{top:12px}
+.wrap{max-width:1180px; margin:0 auto; padding-inline:var(--gutter)}
+[lang="zh-Hant"]{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+
+/* ---------- caption: the subtitle look used for every "what it may mean" ---------- */
+.cap{
+  display:inline; background:var(--cap-bg); color:var(--cap);
+  font-family:var(--sans); font-weight:700; line-height:1.75;
+  padding:.18em .55em; border-radius:3px;
+  -webkit-box-decoration-break:clone; box-decoration-break:clone;
+}
+.cap i{font-weight:400; font-style:italic; color:#E9D69A; margin-right:.35em}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative; min-height:100svh; display:flex; align-items:flex-end;
+  overflow:hidden; isolation:isolate; padding-block:clamp(28px,6vh,64px) clamp(40px,8vh,88px);
+}
+.hero::before{
+  content:""; position:absolute; inset:0; z-index:-2;
+  background:url(img/earth_square.webp) right 30% / cover no-repeat;
+}
+.hero::after{
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:
+    linear-gradient(90deg, var(--night) 18%, rgba(20,26,44,.72) 55%, rgba(20,26,44,.25) 100%),
+    linear-gradient(0deg, var(--night) 0%, rgba(20,26,44,0) 40%);
+}
+.hero .wrap{width:100%}
+.hero h1{font-size:clamp(1.9rem, 4.2vw, 3.2rem); max-width:22ch}
+.byline{color:var(--muted); margin:.7em 0 0}
+.reel{margin:clamp(36px,7vh,72px) 0 0; min-height:clamp(290px, 42vh, 380px); display:flex; flex-direction:column; justify-content:flex-end}
+.reel-said{
+  font-family:var(--serif); font-size:clamp(2.4rem, 6.2vw, 5rem); line-height:1.04;
+  margin:0; letter-spacing:-.02em; max-width:13ch;
+}
+.reel-tr{display:block; font-family:var(--sans); font-size:1.05rem; color:var(--muted); letter-spacing:0; margin-top:.5em}
+.reel-cap{font-size:clamp(1.15rem, 2.2vw, 1.5rem); margin:1.1rem 0 0; max-width:30ch}
+.reel-where{color:var(--muted); font-size:.95rem; margin-top:1.1rem}
+.reel.swap .reel-said, .reel.swap .reel-tr{animation:said .7s ease both}
+.reel.swap .reel-cap{animation:cap .45s .75s ease both}
+@keyframes said{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+@keyframes cap{from{opacity:0} to{opacity:1}}
+.reel-controls{display:flex; align-items:center; gap:10px; margin-top:18px}
+.reel-controls button{background:none; border:1px solid var(--line); border-radius:999px; height:34px; min-width:34px; display:grid; place-items:center; padding:0 12px; color:var(--paper); font-size:.85rem}
+.reel-controls button:hover{border-color:var(--paper)}
+.dots{display:flex; gap:4px}
+.dots button{border:0; min-width:0; width:28px; padding:0; height:34px; position:relative}
+.dots button::after{content:""; position:absolute; left:4px; right:4px; top:50%; height:3px; border-radius:2px; background:#4A5680}
+.dots button[aria-current="true"]::after{background:var(--cap)}
+.hero-foot{display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px; margin-top:clamp(36px,7vh,64px)}
+.hero-foot p{margin:0; color:var(--muted); max-width:44ch; font-size:1rem}
+
+/* ---------- subtitle (CC) switch ---------- */
+.cc{
+  display:inline-flex; align-items:center; gap:10px; flex:none;
+  background:transparent; border:1.5px solid var(--paper); border-radius:8px;
+  padding:7px 14px 7px 8px; font-weight:700; font-size:.95rem; min-height:44px;
+}
+.cc .cc-icon{
+  font-size:.72rem; letter-spacing:.04em; line-height:1; padding:5px 5px 4px;
+  border:1.5px solid currentColor; border-radius:4px;
+}
+.cc[aria-pressed="true"]{background:var(--cap); color:var(--cap-bg); border-color:var(--cap)}
+.cc:hover{border-color:var(--cap)}
+.cc .cc-state::before{content:"Subtitles off"}
+.cc[aria-pressed="true"] .cc-state::before{content:"Subtitles on"}
+
+/* ---------- sticky bar ---------- */
+.bar{
+  position:sticky; top:0; z-index:20; background:rgba(20,26,44,.94);
+  backdrop-filter:saturate(1.2) blur(10px); -webkit-backdrop-filter:saturate(1.2) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.bar .wrap{display:flex; align-items:center; gap:16px; height:64px}
+.bar-title{font-family:var(--serif); font-size:1.05rem; white-space:nowrap; text-decoration:none; margin-right:auto}
+.bar nav{overflow-x:auto; scrollbar-width:none; -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.bar nav::-webkit-scrollbar{display:none}
+.bar ul{list-style:none; margin:0; padding:0 18px 0 0; display:flex; gap:4px}
+.bar nav a{display:block; padding:8px 12px; border-radius:999px; text-decoration:none; font-size:.95rem; white-space:nowrap; color:var(--muted)}
+.bar nav a:hover{color:var(--paper)}
+.bar nav a[aria-current="true"]{color:var(--paper); background:var(--night-2); box-shadow:inset 0 0 0 1px var(--line)}
+.bar .cc{min-height:40px; padding:5px 12px 5px 6px}
+@media (max-width: 760px){
+  .bar-title{display:none}
+  .bar .wrap{gap:8px; padding-inline:12px}
+  .bar nav{flex:1}
+  .bar .cc .cc-state{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+  .bar .cc{padding:5px 8px}
+}
+
+/* ---------- notes ---------- */
+.note{border-left:3px solid var(--teal); padding:.2em 0 .2em 1em; color:var(--muted); font-size:1rem; max-width:62ch}
+.note strong{color:var(--paper)}
+
+/* ---------- chapters ---------- */
+.chapter{scroll-margin-top:64px}
+.opener{background:var(--night-2); border-block:1px solid var(--line); padding-block:clamp(56px,10vw,120px)}
+.opener .wrap{display:grid; gap:36px; align-items:center}
+@media (min-width: 900px){ .opener .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:64px} }
+.opener h2{font-size:clamp(3.6rem, 12vw, 8.6rem); line-height:.92; letter-spacing:-.03em}
+.opener .kicker{font-family:var(--serif); font-size:clamp(1.35rem, 2.6vw, 1.9rem); color:var(--coral); margin:.6em 0 .7em; line-height:1.2}
+.opener .lede{font-size:1.2rem; max-width:44ch}
+.opener .sub{color:var(--muted); max-width:52ch}
+.panel{background:var(--panel); border-radius:18px; overflow:hidden; margin:0}
+.panel img{width:100%}
+.panel-pair{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:0}
+.panel-pair .panel{display:grid; place-items:center}
+figure figcaption{font-size:.85rem; color:var(--muted); margin-top:.6em}
+
+.topics{padding-block:clamp(48px,8vw,96px) clamp(24px,4vw,40px)}
+.topic{display:grid; grid-template-areas:"title" "fig" "text"; gap:24px; padding-bottom:clamp(56px,9vw,112px)}
+.topic > h3{grid-area:title; font-size:clamp(1.75rem, 3.2vw, 2.5rem); max-width:20ch}
+.topic > .fig{grid-area:fig}
+.topic > .text{grid-area:text; max-width:62ch}
+@media (min-width: 900px){
+  .topic{grid-template-columns:minmax(0,1fr) minmax(0,.92fr); grid-template-rows:auto 1fr; grid-template-areas:"title fig" "text fig"; column-gap:72px; row-gap:28px; align-items:start}
+  .topic > .fig{position:sticky; top:96px}
+}
+.text > p:first-child{font-size:1.2rem}
+h4{font-family:var(--sans); font-weight:700; font-size:1.15rem; margin:2em 0 .6em; color:var(--paper)}
+h4:first-child{margin-top:0}
+
+/* claim / action / hidden meaning */
+.cam{margin:0 0 1.4em; display:grid; gap:14px}
+.cam > div{display:grid; gap:2px}
+.cam dt{font-size:.9rem; color:var(--coral); font-weight:700}
+.cam dd{margin:0}
+.cam .hm dt{color:var(--cap)}
+
+/* said / meant lines */
+.lines{display:grid; gap:18px; margin:1.4em 0 1.6em; padding:0; list-style:none}
+.line{display:grid; gap:8px; justify-items:start}
+.said{
+  background:none; border:0; padding:0; text-align:left; display:grid; gap:6px;
+  font-family:var(--serif); font-size:clamp(1.4rem, 2.6vw, 1.75rem); line-height:1.2;
+}
+.said .tr{font-family:var(--sans); font-size:.95rem; color:var(--muted)}
+.said.act{font-family:var(--sans); font-style:italic; font-size:1.2rem; color:var(--paper)}
+.said .tap{display:none}
+.js .said .tap{
+  display:inline-flex; justify-self:start; align-items:center; gap:8px; font-family:var(--sans); font-size:.85rem; font-style:normal;
+  color:var(--muted); border:1px dashed #56617E; border-radius:3px; padding:2px 10px 2px 8px; margin-top:2px;
+}
+.js .said .tap::before{content:"CC"; font-size:.62rem; font-weight:700; border:1px solid currentColor; border-radius:2px; padding:1px 3px}
+.js .said:hover .tap{color:var(--paper); border-color:var(--paper)}
+.js .line.open .said .tap{display:none}
+.js .line:not(.open) .meant{display:none}
+.meant{margin:0; font-size:1.08rem; max-width:46ch}
+.js .line.open .meant{animation:cap .3s ease both}
+.who{display:block; font-family:var(--sans); font-size:.85rem; color:var(--muted); margin-bottom:2px}
+.dialog .first{font-family:var(--serif); font-size:clamp(1.4rem, 2.6vw, 1.75rem); line-height:1.2; color:var(--coral)}
+.dialog .first .tr{display:block; font-family:var(--sans); font-size:.95rem; color:var(--muted); margin-top:6px}
+.dialog{display:grid; gap:16px; margin:1.4em 0 1.6em}
+
+/* hospitality scene */
+.scene{border:1px solid var(--line); border-radius:14px; padding:20px; margin:1.4em 0 1.6em; background:var(--night-2)}
+.switch{display:inline-flex; border:1px solid var(--line); border-radius:999px; padding:3px; margin-bottom:18px}
+.switch button{border:0; background:none; padding:7px 14px; border-radius:999px; font-size:.95rem; color:var(--muted); min-height:38px}
+.switch button[aria-pressed="true"]{background:var(--paper); color:var(--night); font-weight:700}
+.talk{display:grid; gap:10px; margin-bottom:16px}
+.bubble{margin:0; font-family:var(--serif); font-size:1.35rem; line-height:1.2; padding:12px 16px; border-radius:16px; max-width:85%; transition:opacity .25s ease}
+.bubble small{display:block; font-family:var(--sans); font-size:.8rem; color:inherit; opacity:.75; margin-bottom:4px}
+.bubble.guest{background:#2A3554; justify-self:start; border-bottom-left-radius:4px}
+.bubble.host{background:var(--coral); color:#2A140C; justify-self:end; border-bottom-right-radius:4px}
+.scene[data-view="guest"] .bubble.host, .scene[data-view="host"] .bubble.guest{opacity:.55}
+.scene .meant{min-height:3.6em}
+
+/* strategies */
+.strats{list-style:none; margin:1.2em 0 1.6em; padding:0; display:grid; gap:16px}
+.strats li{padding-left:28px; position:relative}
+.strats li::before{content:""; position:absolute; left:0; top:.42em; width:14px; height:11px; background:var(--teal); border-radius:3px 3px 3px 0}
+.strats strong{color:var(--teal)}
+
+/* sources */
+.sources{font-size:.88rem; color:var(--muted); border-top:1px solid var(--line); padding-top:14px; margin-top:1.8em}
+.sources p{margin:0 0 .6em; padding-left:1.6em; text-indent:-1.6em; overflow-wrap:anywhere}
+.sources h4{font-size:.9rem; margin:0 0 .6em; color:var(--paper)}
+
+/* ---------- quiz ---------- */
+.quiz{background:var(--paper); color:var(--night); padding-block:clamp(64px,10vw,120px); scroll-margin-top:64px}
+.quiz h2{font-size:clamp(2.6rem, 7vw, 5rem)}
+.quiz .intro{max-width:52ch; margin:.8em 0 2.2em; font-size:1.15rem}
+.qs{display:grid; gap:20px; max-width:780px; counter-reset:q}
+.q{border:1.5px solid #D9D0C0; border-radius:14px; padding:20px; margin:0; min-width:0; background:#FBF8F2}
+.q-text{font-family:var(--serif); font-size:1.35rem; line-height:1.25; margin:0 0 14px; padding:0; float:left; width:100%}
+.q-text + *{clear:both}
+.q-text .n{font-family:var(--sans); font-size:.85rem; color:#6A6253; display:block; margin-bottom:6px}
+.opts{display:grid; gap:8px}
+.opts button{
+  text-align:left; background:#fff; border:1.5px solid #D9D0C0; border-radius:10px; padding:11px 14px;
+  color:var(--night); font-size:1rem; line-height:1.4; min-height:46px;
+}
+.opts button:hover:not(:disabled){border-color:var(--night)}
+.opts button:disabled{cursor:default}
+.opts button.right{border-color:#2E7D6F; background:#E1F2EE}
+.opts button.wrong{border-color:#C0563A; background:#FBE6DF}
+.opts button.right::after{content:"  Correct"; font-weight:700; color:#1F6A5D}
+.opts button.wrong::after{content:"  Not quite"; font-weight:700; color:#A2442B}
+.why{margin:14px 0 0; font-size:1rem}
+.why .cap{line-height:1.8}
+.score{font-family:var(--serif); font-size:1.6rem; margin-top:28px; min-height:1.4em}
+.again{margin-top:10px; background:var(--night); color:var(--paper); border:0; border-radius:8px; padding:10px 16px; font-weight:700}
+
+/* ---------- closing ---------- */
+.closing{position:relative; isolation:isolate; overflow:hidden; padding-block:clamp(96px,16vw,180px)}
+.closing::before{content:""; position:absolute; inset:0; z-index:-2; background:url(img/earth_square.webp) center 70% / cover no-repeat}
+.closing::after{content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg, var(--night) 0%, rgba(20,26,44,.78) 45%, rgba(20,26,44,.55) 100%)}
+.closing blockquote{margin:0; font-family:var(--serif); font-size:clamp(1.9rem, 4.6vw, 3.6rem); line-height:1.12; max-width:24ch}
+.closing .bye{font-size:clamp(1.2rem,2.2vw,1.5rem); margin:1.6em 0 .3em}
+.closing .byline{margin:0}
+.closing .top{display:inline-block; margin-top:2.2em; font-size:.95rem; color:var(--muted)}
+
+@media (prefers-reduced-motion: reduce){
+  .reel.swap .reel-said, .reel.swap .reel-tr, .reel.swap .reel-cap, .js .line.open .meant{animation:none}
+}
+@media print{
+  .bar, .reel-controls, .cc, .switch, .tap{display:none!important}
+  .js .line:not(.open) .meant{display:block!important}
+  body{background:#fff; color:#000}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#gujarati">Skip to the cultures</a>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>Cultural Differences in Communication</h1>
+    <p class="byline">By Karanbir, Mark, Ethan &amp; Allen</p>
+
+    <figure class="reel" id="reel" aria-label="Things people say, and what they may mean">
+      <blockquote class="reel-said" id="reel-said">“Yes, I’ll do my best.”<span class="reel-tr" id="reel-tr"></span></blockquote>
+      <p class="reel-cap"><span class="cap" id="reel-cap"><i>may mean</i>That deadline won’t work.</span></p>
+      <figcaption class="reel-where" id="reel-where">Gujarati, at work</figcaption>
+    </figure>
+    <div class="reel-controls">
+      <button type="button" id="reel-pause" aria-label="Pause examples">Pause</button>
+      <div class="dots" id="reel-dots" role="group" aria-label="Choose an example"></div>
+    </div>
+
+    <div class="hero-foot">
+      <button type="button" class="cc" aria-pressed="false" data-cc><span class="cc-icon" aria-hidden="true">CC</span><span class="cc-state"></span></button>
+      <p>Turn subtitles on to see what every phrase on this page may mean, or tap a phrase to reveal just that one.</p>
+    </div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <a class="bar-title" href="#top">Cultural Differences in Communication</a>
+    <nav aria-label="Cultures">
+      <ul>
+        <li><a href="#gujarati">Gujarati</a></li>
+        <li><a href="#chinese">Chinese</a></li>
+        <li><a href="#punjabi">Punjabi</a></li>
+        <li><a href="#filipino">Filipino</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="cc" aria-pressed="false" data-cc><span class="cc-icon" aria-hidden="true">CC</span><span class="cc-state"></span></button>
+  </div>
+</div>
+
+<main>
+
+<!-- ===================== GUJARATI ===================== -->
+<section class="chapter" id="gujarati" aria-labelledby="gu-h">
+  <div class="opener">
+    <div class="wrap">
+      <div>
+        <h2 id="gu-h">Gujarati</h2>
+        <p class="kicker">Communication style: family, respect &amp; community</p>
+        <p class="lede">In Gujarati culture, close family and community ties shape how people speak. Who is listening often matters as much as what is said.</p>
+        <p class="sub">Gujarat is a state in western India, and there are Gujarati communities across Canada. This section looks at how family, respect for elders and community shape communication, at home and at work.</p>
+        <p class="note">These are common tendencies, not rules that apply to every Gujarati person.</p>
+      </div>
+      <figure class="panel"><img src="img/image2.webp" width="1200" height="1200" alt="Folded hands (namaste) at the centre, linked to icons for family, elders, community and work, under a decorative garland"></figure>
+    </div>
+  </div>
+
+  <div class="wrap topics">
+    <article class="topic">
+      <h3>Respect for elders &amp; social roles</h3>
+      <div class="fig">
+        <div class="panel-pair">
+          <figure class="panel"><img src="img/image4.webp" width="1170" height="1000" alt="Speech bubbles: “Hello, Uncle!” marked respectful; “Hey, Ramesh!” marked too casual for an elder" loading="lazy"></figure>
+          <figure class="panel"><img src="img/image3.webp" width="1040" height="1000" alt="Folded hands next to an elder with a cane, with a small heart between them" loading="lazy"></figure>
+        </div>
+      </div>
+      <div class="text">
+        <dl class="cam">
+          <div><dt>Claim</dt><dd>How people speak often changes with the listener’s age, family role and relationship.</dd></div>
+          <div><dt>Action</dt><dd>A student adds “-bhai” (brother) or “-ben” (sister) to an older person’s name, calls a friend’s father “Uncle,” and greets elders with folded hands.</dd></div>
+          <div class="hm"><dt>Hidden meaning</dt><dd>These cues show respect and closeness. Using an elder’s first name alone can sound rude, even when the speaker means to be friendly.</dd></div>
+        </dl>
+        <ul class="lines">
+          <li class="line"><button class="said" type="button">“Hello, Uncle!”<span class="tap">What it may mean</span></button><p class="meant"><span class="cap"><i>may mean</i>Respect and closeness.</span></p></li>
+          <li class="line"><button class="said" type="button">“Hey, Ramesh!”<span class="tap">What it may mean</span></button><p class="meant"><span class="cap"><i>to an elder, may sound</i>Too casual, even rude.</span></p></li>
+        </ul>
+        <p>In a more casual culture, first names feel friendly. With an elder, they can come across as disrespectful.</p>
+      </div>
+    </article>
+
+    <article class="topic">
+      <h3>Verbal &amp; nonverbal communication</h3>
+      <div class="fig"><figure class="panel"><img src="img/image5.webp" width="1200" height="670" alt="Two panels. Words: “Let me see…” can be a polite no; “Yes, yes” may mean I’m listening. Body language: a head tilt can mean I understand; long silence may signal disagreement" loading="lazy"></figure></div>
+      <div class="text">
+        <h4>Verbal communication</h4>
+        <p>Refusals and disagreement are often softened to protect the relationship.</p>
+        <ul class="lines">
+          <li class="line"><button class="said" type="button">“I’ll try.” “Let me see.”<span class="tap">What it may mean</span></button><p class="meant"><span class="cap"><i>can be</i>A polite “no.”</span></p></li>
+          <li class="line"><button class="said" type="button">“Yes, yes.”<span class="tap">What it may mean</span></button><p class="meant"><span class="cap"><i>may only mean</i>“I’m listening.”</span></p></li>
+        </ul>
+        <h4>Nonverbal communication</h4>
+        <p>Body language can carry the real message.</p>
+        <ul class="lines">
+          <li class="line"><button class="said act" type="button">[ tilts head side to side ]<span class="tap">What it may mean</span></button><p class="meant"><span class="cap"><i>can mean</i>“Okay, I understand.”</span></p></li>
+          <li class="line"><button class="said act" type="button">[ long pause, then silence ]<span class="tap">What it may mean</span></button><p class="meant"><span class="cap"><i>may signal</i>Disagreement.</span></p></li>
+        </ul>
+        <p>The side-to-side head tilt many people from India use usually signals agreement or understanding, but many Canadians might read it as “no.”</p>
+      </div>
+    </article>
+
+    <article class="topic">
+      <h3>Workplace &amp; a possible misunderstanding</h3>
+      <div class="fig"><figure class="panel"><img src="img/image6.webp" width="1200" height="670" alt="Two panels. At home: the guest says “No, no, I’m fine!” and the host says “Just a little more!” At work: an employee says “Yes, I’ll do my best” while thinking the deadline is too tight" loading="lazy"></figure></div>
+      <div class="text">
+        <h4>Workplace communication</h4>
+        <p>Respect for seniority can make saying “no” to a manager feel rude. Instead of saying “That deadline won’t work,” a new employee says:</p>
+        <ul class="lines">
+          <li class="line"><button class="said" type="button">“Yes, I’ll do my best.”<span class="tap">What it may mean</span></button><p class="meant"><span class="cap"><i>may mean</i>That deadline won’t work.</span></p></li>
+        </ul>
+        <p>…then quietly works late to meet it. A “yes” at work may hide a real concern.</p>
+
+        <h4>A possible misunderstanding</h4>
+        <p>A Canadian guest at a Gujarati family’s home says “No, thanks” to tea. The host keeps offering, and the guest feels pressured.</p>
+        <div class="scene" data-view="guest">
+          <div class="switch" role="group" aria-label="Whose point of view">
+            <button type="button" aria-pressed="true" data-view="guest">Guest’s view</button>
+            <button type="button" aria-pressed="false" data-view="host">Host’s view</button>
+          </div>
+          <div class="talk">
+            <p class="bubble guest"><small>Guest</small>“No, thanks.”</p>
+            <p class="bubble host"><small>Host</small>“Just a little more!”</p>
+          </div>
+          <p class="meant" aria-live="polite"><span class="cap" data-guest="The guest means no. Every new offer feels like pressure." data-host="To many hosts, a first “no” sounds like politeness. Offering again shows care, not pushiness.">The guest means no. Every new offer feels like pressure.</span></p>
+        </div>
+        <p>Neither person is being rude. They are following different rules.</p>
+      </div>
+    </article>
+
+    <article class="topic">
+      <h3>Bridging the gap: strategies</h3>
+      <div class="fig"><figure class="panel"><img src="img/image7.webp" width="1200" height="690" alt="Four strategy icons: ask, don’t assume; offer twice; open questions; everyone differs" loading="lazy"></figure></div>
+      <div class="text">
+        <ul class="strats">
+          <li><strong>Ask, don’t assume.</strong> Ask how someone prefers to be addressed: by first name, or as “Uncle” or “Auntie.”</li>
+          <li><strong>Offer twice.</strong> As a host, offer again after a first “no.” As a guest, accepting a little is a polite thank-you.</li>
+          <li><strong>Ask open-ended questions.</strong> “What concerns do you have about this deadline?” works better than “Is that okay?”</li>
+          <li><strong>Remember individual differences.</strong> Age, religion, region and time in Canada all shape how a person communicates (Patel et al., 1996).</li>
+        </ul>
+        <p>Patel and colleagues (1996) found that even within Gujarati immigrant families, values changed with factors like time spent in the new country.</p>
+        <div class="sources">
+          <h4>Sources</h4>
+          <p>Patel, N., Power, T. G., &amp; Bhavnagri, N. P. (1996). Socialization values and practices of Indian immigrant parents: Correlates of modernity and acculturation. <i>Child Development, 67</i>(2), 302–313. <a href="https://doi.org/10.2307/1131815">https://doi.org/10.2307/1131815</a></p>
+          <p>Scroope, C. (2025). Communication. In <i>Indian culture</i>. The Cultural Atlas. <a href="https://theculturalatlas.org/indian-culture/indian-culture-communication">https://theculturalatlas.org/indian-culture/indian-culture-communication</a></p>
+          <p>Scroope, C. (2025). Etiquette. In <i>Indian culture</i>. The Cultural Atlas. <a href="https://theculturalatlas.org/indian-culture/indian-culture-etiquette">https://theculturalatlas.org/indian-culture/indian-culture-etiquette</a></p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===================== CHINESE ===================== -->
+<section class="chapter" id="chinese" aria-labelledby="zh-h">
+  <div class="opener">
+    <div class="wrap">
+      <div>
+        <h2 id="zh-h">Chinese</h2>
+        <p class="kicker">Communication style: high-context, indirect &amp; nonverbal</p>
+        <p class="lede">In Chinese culture, meaning is shaped by social context, relationships and harmony, not just literal words.</p>
+        <p class="sub">How cultural context shapes everyday and workplace interactions.</p>
+      </div>
+      <figure class="panel"><img src="img/image8.webp" width="1200" height="670" alt="Two colleagues reaching toward each other across a patterned bridge, with speech bubbles and icons for harmony above them" loading="lazy"></figure>
+    </div>
+  </div>
+
+  <div class="wrap topics">
+    <article class="topic">
+      <h3>Verbal vs. nonverbal cues</h3>
+      <div class="fig"><figure class="panel"><img src="img/image9.webp" width="1200" height="670" alt="Two classmates talking over a document at a café table, and a team planning around a calendar" loading="lazy"></figure></div>
+      <div class="text">
+        <dl class="cam">
+          <div><dt>Claim</dt><dd>Silence, pauses and tone often carry more meaning than spoken words.</dd></div>
+          <div><dt>Action</dt><dd>A team member pauses briefly, nods politely, and says hesitantly:</dd></div>
+        </dl>
+        <ul class="lines">
+          <li class="line"><button class="said" type="button"><span class="tr">[ pauses, nods politely ]</span>“Hmm, we can think about that.”<span class="tap">What it may mean</span></button><p class="meant"><span class="cap"><i>may mean</i>I have concerns, or I disagree.</span></p></li>
+        </ul>
+        <dl class="cam">
+          <div class="hm"><dt>Hidden meaning</dt><dd>It signals concern or disagreement rather than full agreement, and lets the speaker avoid public embarrassment.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="topic">
+      <h3>High-context &amp; indirect communication</h3>
+      <div class="fig"><figure class="panel"><img src="img/image11.webp" width="1200" height="670" alt="A team meeting around a table with laptops, speech bubbles and a thought bubble of gears" loading="lazy"></figure></div>
+      <div class="text">
+        <h4>High-context culture</h4>
+        <p>Shared context and mutual understanding matter more than spelling everything out. When a friend offers to pay, someone might say:</p>
+        <ul class="lines">
+          <li class="line"><button class="said" type="button">“No, no, you’re too polite.”<span class="tr" lang="zh-Hant">不用，太客氣了</span><span class="tap">What it may mean</span></button><p class="meant"><span class="cap"><i>is</i>A customary gesture of modesty and saving face, not a literal refusal.</span></p></li>
+        </ul>
+        <h4>Indirect communication</h4>
+        <p>Refusals and concerns are softened to protect relationships and avoid confrontation. Instead of saying “I can’t finish by Friday,” a member says:</p>
+        <ul class="lines">
+          <li class="line"><button class="said" type="button">“That’s a great idea, though my schedule is a bit tight. I’ll try my best.”<span class="tap">What it may mean</span></button><p class="meant"><span class="cap"><i>may mean</i>I can’t finish by Friday.</span></p></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="topic">
+      <h3>Bridging the gap: communication strategies</h3>
+      <div class="fig"><figure class="panel"><img src="img/image12.webp" width="1200" height="670" alt="An ear and an eye for listening, two puzzle pieces fitting together, and people tending a plant together" loading="lazy"></figure></div>
+      <div class="text">
+        <ul class="strats">
+          <li><strong>Active listening.</strong> Pay close attention to tone, pauses and facial expressions, not just literal words.</li>
+          <li><strong>Clarifying &amp; confirming.</strong> Ask polite, open-ended follow-up questions, like “How does that timeline look with your other classes?”, to confirm shared understanding without putting others on the spot.</li>
+          <li><strong>Respecting harmony.</strong> Soften direct feedback so both clarity and relationships are protected.</li>
+        </ul>
+        <div class="sources">
+          <h4>Sources</h4>
+          <p>Hall, E. T. (1976). <i>Beyond culture</i>. Anchor Books.</p>
+          <p>Course resource: Intercultural Communication Styles.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===================== PUNJABI ===================== -->
+<section class="chapter" id="punjabi" aria-labelledby="pa-h">
+  <div class="opener">
+    <div class="wrap">
+      <div>
+        <h2 id="pa-h">Punjabi</h2>
+        <p class="kicker">Culture: family, elders &amp; community</p>
+        <p class="lede">In many Punjabi families, relationships and respect can influence how people address one another.</p>
+        <p class="note"><strong>Important reminder:</strong> these are possible cultural patterns, not rules for every Punjabi person. Age, region, religion, personality and life experience all affect communication.</p>
+      </div>
+      <figure class="panel"><img src="img/pun1_family.webp" width="1200" height="670" alt="A Sikh man in a blue turban looking toward the Golden Temple at dusk, with icons for family, elders and folded hands" loading="lazy"></figure>
+    </div>
+  </div>
+
+  <div class="wrap topics">
+    <article class="topic">
+      <h3>Respect &amp; family</h3>
+      <div class="fig"><figure class="panel"><img src="img/pun6_refs.webp" width="1200" height="690" alt="Graphic reading Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh above the Khanda and the Golden Temple" loading="lazy"></figure></div>
+      <div class="text">
+        <h4>Respectful forms of address</h4>
+        <ul class="strats">
+          <li>Younger people may use “Uncle” or “Auntie” for older family friends.</li>
+          <li>“Ji” added to a name or title can communicate respect.</li>
+          <li>Greetings may include folded hands or “Sat Sri Akal.”</li>
+        </ul>
+        <h4>Family relationships</h4>
+        <ul class="strats">
+          <li>Family networks often include relatives beyond the immediate household.</li>
+          <li>People may consider family expectations when making decisions.</li>
+          <li>Asking about family can be a friendly way to build connection.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="topic">
+      <h3>Verbal &amp; nonverbal communication</h3>
+      <div class="fig"><figure class="panel"><img src="img/pun2_verbal.webp" width="1200" height="670" alt="A young woman in a pink dupatta greeting with folded hands, with icons for speech, facial expression and listening" loading="lazy"></figure></div>
+      <div class="text">
+        <p>The words people choose, and the way they deliver them, can carry different meanings.</p>
+        <h4>Verbal communication</h4>
+        <p>Some speakers may soften disagreement to maintain respect or avoid embarrassment.</p>
+        <ul class="lines">
+          <li class="line"><button class="said" type="button">“I’ll see what I can do.”<span class="tap">What it may mean</span></button><p class="meant"><span class="cap"><i>may mean</i>I’m unsure. This isn’t a firm promise.</span></p></li>
+        </ul>
+        <p>In a direct communication setting, listeners may expect a clear yes or no.</p>
+        <h4>Nonverbal communication</h4>
+        <ul class="strats">
+          <li>Tone of voice, pauses, facial expressions and gestures help communicate meaning.</li>
+          <li>A head movement, smile or pause can be interpreted differently by different people.</li>
+          <li>Avoid assuming a gesture has one universal meaning. Check understanding respectfully.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="topic">
+      <h3>Workplace communication</h3>
+      <div class="fig"><figure class="panel"><img src="img/pun3_work.webp" width="1200" height="670" alt="A manager in a turban helping two coworkers at a laptop, with icons for work, questions and teamwork" loading="lazy"></figure></div>
+      <div class="text">
+        <p>Respect for experience and seniority may affect how questions, concerns and disagreement are expressed.</p>
+        <dl class="cam">
+          <div><dt>Possible expectation</dt><dd>A newer employee may feel it is important to show respect to a supervisor or experienced coworker.</dd></div>
+          <div><dt>Possible challenge</dt><dd>The employee might say “I’ll try” instead of explaining that a deadline is unrealistic or that help is needed.</dd></div>
+        </dl>
+        <ul class="lines">
+          <li class="line"><button class="said" type="button">“I’ll try.”<span class="tap">What it may mean</span></button><p class="meant"><span class="cap"><i>may mean</i>This deadline is unrealistic, or I need help.</span></p></li>
+        </ul>
+        <dl class="cam">
+          <div><dt>What helps</dt><dd>Managers can invite honest feedback and make it clear that raising a concern is professional, not disrespectful.</dd></div>
+        </dl>
+        <p>Example question: <em>“What support would help you finish this task safely and on time?”</em></p>
+      </div>
+    </article>
+
+    <article class="topic">
+      <h3>A possible misunderstanding: hospitality</h3>
+      <div class="fig"><figure class="panel"><img src="img/pun4_tea.webp" width="1200" height="670" alt="A host carrying a tray of cups of chai, with icons for tea, home and warmth" loading="lazy"></figure></div>
+      <div class="text">
+        <p>A small everyday interaction can be understood differently by the guest and the host.</p>
+        <p>A Canadian classmate visits a Punjabi family home. The host offers tea and snacks. The guest says, “No, thank you.” The host offers again, and the guest starts to feel pressured.</p>
+        <div class="scene" data-view="guest">
+          <div class="switch" role="group" aria-label="Whose point of view">
+            <button type="button" aria-pressed="true" data-view="guest">Guest’s view</button>
+            <button type="button" aria-pressed="false" data-view="host">Host’s view</button>
+          </div>
+          <div class="talk">
+            <p class="bubble guest"><small>Guest</small>“No, thank you.”</p>
+            <p class="bubble host"><small>Host</small>“Please, have some chai!”</p>
+          </div>
+          <p class="meant" aria-live="polite"><span class="cap" data-guest="The guest may mean a clear refusal and expect it to be accepted." data-host="The host may be expressing warmth and generosity by offering again.">The guest may mean a clear refusal and expect it to be accepted.</span></p>
+        </div>
+        <p>Neither person intends to be rude. <strong>Key point:</strong> ask kindly instead of guessing what the other person means.</p>
+      </div>
+    </article>
+
+    <article class="topic">
+      <h3>Practical strategies for respectful communication</h3>
+      <div class="fig"><figure class="panel"><img src="img/pun5_strategies.webp" width="1200" height="690" alt="Bhangra dancers in bright traditional clothing, with icons for asking, conversation and individual differences" loading="lazy"></figure></div>
+      <div class="text">
+        <p>Small habits can prevent misunderstandings in class, at work and in social settings.</p>
+        <ul class="strats">
+          <li><strong>Ask, don’t assume.</strong> Ask how someone prefers to be addressed and whether they are comfortable with a first name.</li>
+          <li><strong>Make refusals clear and kind.</strong> Hosts can offer once more without pressure; guests can say, “Thank you, I’m full.”</li>
+          <li><strong>Invite open communication.</strong> Use questions such as, “Do you have any concerns about this plan?”</li>
+          <li><strong>Respect individual differences.</strong> Do not treat one person as a spokesperson for all Punjabi people. Listen to their preferences.</li>
+        </ul>
+        <div class="sources">
+          <h4>Sources</h4>
+          <p>Nayar, K. E., &amp; Sandhu, J. S. (2006). Intergenerational communication in immigrant Punjabi families: Implications for helping professionals. <i>International Journal for the Advancement of Counselling, 28</i>(2), 139–152. <a href="https://doi.org/10.1007/s10447-005-9005-y">https://doi.org/10.1007/s10447-005-9005-y</a></p>
+          <p>A peer-reviewed article on communication across three generations of Punjabi Sikh families in Vancouver. It supports this section on family and respect for elders.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===================== FILIPINO ===================== -->
+<section class="chapter" id="filipino" aria-labelledby="fi-h">
+  <div class="opener">
+    <div class="wrap">
+      <div>
+        <h2 id="fi-h">Filipino</h2>
+        <p class="kicker">Communication styles: high context, indirect, verbal &amp; nonverbal</p>
+        <p class="lede">A lot can be said without saying it directly: with a look, or with a reply that only makes sense when you share the context.</p>
+      </div>
+      <figure class="panel"><img src="img/fil1_title.webp" width="1200" height="1200" alt="Speech bubbles at the centre, linked to icons for high context, indirect, verbal and nonverbal communication, under fiesta bunting" loading="lazy"></figure>
+    </div>
+  </div>
+
+  <div class="wrap topics">
+    <article class="topic">
+      <h3>Nonverbal: raised eyebrows</h3>
+      <div class="fig"><figure class="panel"><img src="img/fil2_eyebrows.webp" width="1200" height="670" alt="A smiling face with both eyebrows raised, next to the meanings Hello, Yes and Acknowledgement" loading="lazy"></figure></div>
+      <div class="text">
+        <p>One example of Filipino nonverbal communication is when we lift both eyebrows.</p>
+        <ul class="lines">
+          <li class="line"><button class="said act" type="button">[ lifts both eyebrows ]<span class="tap">What it may mean</span></button><p class="meant"><span class="cap"><i>may mean</i>“Hello,” “yes,” or “I see you.”</span></p></li>
+        </ul>
+        <p>Depending on the situation, this silent gesture can mean a simple “hello,” a “yes,” or an acknowledgement of one another. It shows warmth or agreement without using literal words.</p>
+      </div>
+    </article>
+
+    <article class="topic">
+      <h3>Indirect communication</h3>
+      <div class="fig"><figure class="panel"><img src="img/fil3_indirect.webp" width="1200" height="670" alt="One person says Kain tayo! (Let’s eat!) and the other replies Busog pa ako. (I’m still full.), with a bowl of rice between them" loading="lazy"></figure></div>
+      <div class="text">
+        <div class="dialog">
+          <p class="first" style="margin:0"><span class="who">Someone offers</span>“Kain tayo!”<span class="tr">“Let’s eat!”</span></p>
+          <div class="line"><span class="who">The reply</span><button class="said" type="button">“Busog pa ako.”<span class="tr">“I’m still full.”</span><span class="tap">What it may mean</span></button><p class="meant"><span class="cap"><i>may mean</i>No, thank you.</span></p></div>
+        </div>
+        <p>Instead of bluntly saying “no,” this reply politely declines the offer to eat without disrespecting or embarrassing the other person. This speaking style relies on context and subtle wording to keep social harmony and avoid conflict.</p>
+      </div>
+    </article>
+
+    <article class="topic">
+      <h3>High context communication</h3>
+      <div class="fig"><figure class="panel"><img src="img/fil4_highcontext.webp" width="1200" height="670" alt="One person asks Alis ka na? (You’re leaving already?) and the other replies Kain muna ako. (I’ll eat first.), with a door icon between them" loading="lazy"></figure></div>
+      <div class="text">
+        <div class="dialog">
+          <p class="first" style="margin:0"><span class="who">Someone asks</span>“Alis ka na?”<span class="tr">“You’re leaving already?”</span></p>
+          <div class="line"><span class="who">The reply</span><button class="said" type="button">“Kain muna ako.”<span class="tr">“I’ll eat first.”</span><span class="tap">What it may mean</span></button><p class="meant"><span class="cap"><i>may mean</i>No, not yet.</span></p></div>
+        </div>
+        <p>Instead of directly saying “no,” the answer works smoothly because both people share the same cultural context. Nobody needs to spell everything out.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===================== QUIZ ===================== -->
+<section class="quiz" id="quiz" aria-labelledby="quiz-h">
+  <div class="wrap">
+    <h2 id="quiz-h">Decode it</h2>
+    <p class="intro">Five moments from the four cultures. Pick what the person most likely means.</p>
+    <div class="qs" id="qs"></div>
+    <p class="score" id="score" aria-live="polite"></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="closing">
+  <div class="wrap">
+    <blockquote>Different communication styles do not mean one person is right and the other is wrong. Curiosity, clarity and respect help bridge the gap.</blockquote>
+    <p class="bye">Thank you and have a nice day.</p>
+    <p class="byline">Karanbir, Mark, Ethan &amp; Allen</p>
+    <a class="top" href="#top">Back to the top</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  root.classList.add('js');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- said / meant lines ---------- */
+  var lines = Array.prototype.slice.call(document.querySelectorAll('.line'));
+  lines.forEach(function(line, i){
+    var btn = line.querySelector('.said');
+    var meant = line.querySelector('.meant');
+    if(!btn || !meant) return;
+    meant.id = meant.id || ('meant-' + i);
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', meant.id);
+    btn.addEventListener('click', function(){ setLine(line, !line.classList.contains('open')); });
+  });
+  function setLine(line, open){
+    line.classList.toggle('open', open);
+    var b = line.querySelector('.said');
+    if(b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  /* ---------- subtitles switch (all meanings at once) ---------- */
+  var ccButtons = Array.prototype.slice.call(document.querySelectorAll('[data-cc]'));
+  function setCC(on){
+    ccButtons.forEach(function(b){ b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    lines.forEach(function(l){ setLine(l, on); });
+    try{ localStorage.setItem('cdc-subtitles', on ? '1' : '0'); }catch(e){}
+  }
+  ccButtons.forEach(function(b){
+    b.addEventListener('click', function(){ setCC(b.getAttribute('aria-pressed') !== 'true'); });
+  });
+  try{ if(localStorage.getItem('cdc-subtitles') === '1') setCC(true); }catch(e){}
+
+  /* ---------- guest / host scenes ---------- */
+  document.querySelectorAll('.scene').forEach(function(scene){
+    var cap = scene.querySelector('.meant .cap');
+    scene.querySelectorAll('.switch button').forEach(function(b){
+      b.addEventListener('click', function(){
+        var v = b.getAttribute('data-view');
+        scene.setAttribute('data-view', v);
+        scene.querySelectorAll('.switch button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        cap.textContent = cap.getAttribute('data-' + v);
+      });
+    });
+  });
+
+  /* ---------- hero reel ---------- */
+  var pairs = [
+    {said:'“Yes, I’ll do my best.”', tr:'', pre:'may mean', meant:'That deadline won’t work.', where:'Gujarati, at work'},
+    {said:'“Hmm, we can think about that.”', tr:'', pre:'may mean', meant:'I have concerns, or I disagree.', where:'Chinese, in a team meeting'},
+    {said:'“Busog pa ako.”', tr:'“I’m still full.”', pre:'may mean', meant:'No, thank you.', where:'Filipino, when someone says “Kain tayo!” (Let’s eat!)'},
+    {said:'“I’ll see what I can do.”', tr:'', pre:'may mean', meant:'I’m unsure. This isn’t a firm promise.', where:'Punjabi, when asked for something'},
+    {said:'“No, no, you’re too polite.”', tr:'不用，太客氣了', pre:'is', meant:'A gesture of modesty, not a literal refusal.', where:'Chinese, when a friend offers to pay'}
+  ];
+  var reel = document.getElementById('reel');
+  var saidEl = document.getElementById('reel-said');
+  var capEl = document.getElementById('reel-cap');
+  var whereEl = document.getElementById('reel-where');
+  var dotsEl = document.getElementById('reel-dots');
+  var pauseBtn = document.getElementById('reel-pause');
+  var idx = 0, timer = null, playing = !reduce;
+  pairs.forEach(function(p, i){
+    var d = document.createElement('button');
+    d.type = 'button';
+    d.setAttribute('aria-label', 'Example ' + (i+1) + ' of ' + pairs.length);
+    d.addEventListener('click', function(){ show(i); restart(); });
+    dotsEl.appendChild(d);
+  });
+  function show(i){
+    idx = (i + pairs.length) % pairs.length;
+    var p = pairs[idx];
+    saidEl.textContent = p.said;
+    if(p.tr){
+      var s = document.createElement('span');
+      s.className = 'reel-tr';
+      if(/[一-鿿]/.test(p.tr)) s.setAttribute('lang','zh-Hant');
+      s.textContent = p.tr;
+      saidEl.appendChild(s);
+    }
+    capEl.innerHTML = '';
+    var em = document.createElement('i'); em.textContent = p.pre;
+    capEl.appendChild(em);
+    capEl.appendChild(document.createTextNode(p.meant));
+    whereEl.textContent = p.where;
+    Array.prototype.forEach.call(dotsEl.children, function(d, j){ d.setAttribute('aria-current', j === idx ? 'true' : 'false'); });
+    reel.classList.remove('swap'); void reel.offsetWidth; reel.classList.add('swap');
+  }
+  function restart(){
+    clearInterval(timer);
+    if(playing) timer = setInterval(function(){ show(idx + 1); }, 5200);
+  }
+  function setPlaying(on){
+    playing = on;
+    pauseBtn.textContent = on ? 'Pause' : 'Play';
+    pauseBtn.setAttribute('aria-label', on ? 'Pause examples' : 'Play examples');
+    restart();
+  }
+  pauseBtn.addEventListener('click', function(){ setPlaying(!playing); });
+  show(0);
+  setPlaying(playing);
+  document.addEventListener('visibilitychange', function(){ if(document.hidden) clearInterval(timer); else restart(); });
+
+  /* ---------- active culture in the bar ---------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.bar nav a'));
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var id = en.target.id;
+          navLinks.forEach(function(a){
+            var on = a.getAttribute('href') === '#' + id;
+            a.setAttribute('aria-current', on ? 'true' : 'false');
+            if(on && a.scrollIntoView && window.innerWidth < 760){
+              var nav = a.closest('nav');
+              nav.scrollTo({left: a.offsetLeft - 12, behavior: reduce ? 'auto' : 'smooth'});
+            }
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    document.querySelectorAll('.chapter, .quiz').forEach(function(s){ io.observe(s); });
+  }
+
+  /* ---------- quiz ---------- */
+  var quiz = [
+    {from:'Chinese', q:'After a short pause, a teammate nods politely and says, “Hmm, we can think about that.” What might they mean?',
+     opts:['They fully agree and are ready to start.','They have concerns or disagree.','They didn’t hear the idea.'], a:1,
+     why:'Pauses and tone carry meaning. This often signals concern without public embarrassment.'},
+    {from:'Filipino', q:'Someone says “Kain tayo!” (Let’s eat!) and you reply “Busog pa ako.” What did you just say?',
+     opts:['“I’m hungry, let’s go.”','A polite no: “I’m still full.”','“I’ll cook next time.”'], a:1,
+     why:'It declines the offer without disrespecting or embarrassing the other person.'},
+    {from:'Gujarati & Punjabi', q:'You said “No, thanks” to tea at a friend’s home, and the host offers again. Why?',
+     opts:['They didn’t hear you.','They think you were rude.','A first “no” can sound like politeness, so offering again shows care.'], a:2,
+     why:'Offering again shows warmth, not pushiness. Neither person is being rude.'},
+    {from:'Filipino', q:'A friend lifts both eyebrows when they see you. What could it mean?',
+     opts:['“Hello,” “yes,” or an acknowledgement.','They are surprised you came.','They are confused.'], a:0,
+     why:'This silent gesture shows warmth or agreement without words.'},
+    {from:'At work', q:'A new employee tells the manager “I’ll try” about a tight deadline. What helps most?',
+     opts:['Take it as a firm yes.','Ask “Is that okay?”','Ask an open question, like “What support would help you finish this task safely and on time?”'], a:2,
+     why:'Open questions make it easier to raise a concern. “Is that okay?” invites a polite “yes.”'}
+  ];
+  var qs = document.getElementById('qs');
+  var scoreEl = document.getElementById('score');
+  var answered = 0, right = 0;
+  function buildQuiz(){
+    qs.innerHTML = ''; answered = 0; right = 0; scoreEl.textContent = '';
+    quiz.forEach(function(item, qi){
+      var box = document.createElement('fieldset');
+      box.className = 'q';
+      var legend = document.createElement('legend');
+      legend.className = 'q-text';
+      var n = document.createElement('span'); n.className = 'n'; n.textContent = 'Question ' + (qi+1) + ' of ' + quiz.length + ', ' + item.from;
+      legend.appendChild(n);
+      legend.appendChild(document.createTextNode(item.q));
+      box.appendChild(legend);
+      var opts = document.createElement('div'); opts.className = 'opts';
+      var why = document.createElement('p'); why.className = 'why'; why.hidden = true;
+      item.opts.forEach(function(o, oi){
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = o;
+        b.addEventListener('click', function(){
+          var buttons = opts.querySelectorAll('button');
+          buttons.forEach(function(x){ x.disabled = true; });
+          buttons[item.a].classList.add('right');
+          if(oi !== item.a) b.classList.add('wrong'); else right++;
+          answered++;
+          why.innerHTML = '';
+          var c = document.createElement('span'); c.className = 'cap'; c.textContent = item.why;
+          why.appendChild(c); why.hidden = false;
+          if(answered === quiz.length){
+            scoreEl.textContent = 'You decoded ' + right + ' of ' + quiz.length + '.';
+            var again = document.createElement('button'); again.type = 'button'; again.className = 'again'; again.textContent = 'Try again';
+            again.addEventListener('click', function(){ buildQuiz(); qs.querySelector('button').focus(); });
+            scoreEl.appendChild(document.createElement('br'));
+            scoreEl.appendChild(again);
+          }
+        });
+        opts.appendChild(b);
+      });
+      box.appendChild(opts); box.appendChild(why);
+      qs.appendChild(box);
+    });
+  }
+  buildQuiz();
+})();
+</script>
+</body>
+</html>
