@@ -114,7 +114,9 @@ const SITES = [
   { d: '15-riso', n: 'Press Gang', c: '#ff48b0', theme: 'Risograph zine collective', tags: ['Multiply-blended inks', 'Halftone + grain', 'Misregistration jitter'],
     steal: 'Each ink is its own <b>multiply layer driven by one CSS variable</b>, so out-of-register drift stays cheap. Plus a print-your-own-flyer tool.' },
   { d: '16-longitude', n: 'The Slow Light', c: '#963a1a', theme: 'Long-form science essay', tags: ['Pure typography', 'Tufte margin notes', 'Night-reading mode'],
-    steal: 'Self-hosted subset serif keeps <b>real small caps and old-style figures</b>, and dark mode drops the weight so light type doesn\'t bloom.' }
+    steal: 'Self-hosted subset serif keeps <b>real small caps and old-style figures</b>, and dark mode drops the weight so light type doesn\'t bloom.' },
+  { d: '17-reel-transcript', n: 'Reel Transcript', c: '#e1306c', theme: 'Local AI tool: Instagram reel to text', tags: ['Python', 'Whisper on GPU', 'Live progress (SSE)'],
+    steal: 'Paste a reel link and <b>the AI listens on my own graphics card</b>: no cloud, no account, about 35× faster than real time.' }
 ];
 const grid = document.getElementById('grid');
 grid.innerHTML = SITES.map((s, i) => `

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reel Transcript</title>
+<meta name="description" content="A local app that turns an Instagram reel link into a clean transcript, using yt-dlp and Whisper on your own GPU.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0e0e10;--card:#17171a;--card2:#1d1d21;--ink:#f2f0eb;--muted:#8d8b86;--soft:#bdbab3;--line:rgba(255,255,255,.09);--pink:#e1306c;--orange:#ffb46b;--violet:#8b7bff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{overflow-x:clip}
+  body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+  .back{display:inline-flex;gap:8px;margin-top:28px;font-size:14px;color:var(--muted);text-decoration:none}
+  .back:hover{color:var(--ink)}
+
+  header{padding:clamp(50px,9vh,100px) 0 50px;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,70px);align-items:center}
+  @media(max-width:860px){header{grid-template-columns:1fr}}
+  header>*,.mock .in{min-width:0}
+  @media(max-width:420px){.mock{padding:16px}.mock .go{padding:12px}}
+  .kick{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px}
+  .kick::before{content:"";width:30px;height:1px;background:currentColor}
+  h1{font-family:"Instrument Serif";font-weight:400;font-size:clamp(52px,8vw,112px);line-height:.95;letter-spacing:-.02em;margin:22px 0 24px}
+  h1 em{background:linear-gradient(90deg,var(--orange),var(--pink),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:clamp(16px,1.4vw,19px);color:var(--soft);max-width:560px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+  .chips span{font-size:12.5px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;color:var(--soft)}
+
+  /* static mock of the app */
+  .mock{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 30px 80px -30px rgba(225,48,108,.35)}
+  .mock .bar{display:flex;gap:8px}
+  .mock .in{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:13px "JetBrains Mono",monospace;color:var(--soft);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .mock .go{background:var(--pink);color:#fff;border-radius:12px;padding:12px 16px;font-size:14px;font-weight:600}
+  .mock .prog{height:6px;background:var(--line);border-radius:99px;margin:18px 0 6px;overflow:hidden}
+  .mock .prog i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--orange),var(--pink))}
+  .mock .st{font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between}
+  .mock .text{margin-top:16px;background:var(--card2);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--soft)}
+  .mock .text p+p{margin-top:10px}
+  .mock time{font:12px "JetBrains Mono",monospace;color:var(--pink);margin-right:8px}
+
+  section{padding:70px 0;border-top:1px solid var(--line)}
+  h2{font-family:"Instrument Serif";font-weight:400;font-size:clamp(34px,4.5vw,54px);line-height:1.05;margin-bottom:14px}
+  .sub{color:var(--muted);max-width:620px;margin-bottom:36px}
+
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none;counter-reset:s}
+  @media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.steps{grid-template-columns:1fr}}
+  .steps li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;counter-increment:s}
+  .steps li::before{content:"0" counter(s);font-family:"Instrument Serif";font-size:28px;color:var(--pink);display:block;margin-bottom:8px}
+  .steps h3{font-size:16px;font-weight:600;margin-bottom:6px}
+  .steps p{font-size:14px;color:var(--muted)}
+
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:760px){.facts{grid-template-columns:1fr}}
+  .fact{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .fact b{display:block;font-family:"Instrument Serif";font-weight:400;font-size:40px;line-height:1;margin-bottom:8px;color:var(--orange)}
+  .fact span{font-size:14px;color:var(--muted)}
+
+  pre{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;overflow-x:auto;font:14px/1.7 "JetBrains Mono",monospace;color:var(--soft)}
+  pre .c{color:var(--muted)}
+  .note{margin-top:18px;font-size:14px;color:var(--muted);max-width:680px}
+  footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← Inspo Wall</a>
+
+  <header>
+    <div>
+      <p class="kick">Tool · runs on my PC</p>
+      <h1>Reel <em>Transcript</em></h1>
+      <p class="lead">Paste an Instagram reel link and get back a clean, paragraphed transcript in seconds. Everything happens locally: the audio is downloaded, an AI model listens to it on my own graphics card, and nothing is sent to a cloud service.</p>
+      <div class="chips"><span>Python</span><span>yt-dlp</span><span>faster-whisper</span><span>CUDA</span><span>Server-sent events</span><span>Vanilla JS</span></div>
+    </div>
+
+    <div class="mock" role="img" aria-label="Screenshot-style mock of the app: a reel link, a full progress bar and a transcript with timestamps">
+      <div class="bar"><div class="in">instagram.com/reel/C8x…/</div><div class="go">Transcribe</div></div>
+      <div class="prog"><i></i></div>
+      <div class="st"><span>Done</span><span>English · 112 words</span></div>
+      <div class="text">
+        <p><time>00:00</time>Okay, three things nobody tells you about cold brew. First, the grind matters more than the beans…</p>
+        <p><time>00:14</time>Second, eighteen hours is the sweet spot. Any longer and it starts tasting like cardboard.</p>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <h2>How it works</h2>
+    <p class="sub">One link in, one transcript out. Four small steps, each with a progress update streamed live to the page.</p>
+    <ol class="steps">
+      <li><h3>Read the link</h3><p>Any reel, post or video link works, even with tracking junk or text around it. TikTok and Facebook links too.</p></li>
+      <li><h3>Grab the audio</h3><p>yt-dlp fetches just the sound track, the smallest stream that still has the voice.</p></li>
+      <li><h3>Listen</h3><p>Whisper transcribes it on the GPU, and falls back to the CPU if the card runs out of memory.</p></li>
+      <li><h3>Tidy up</h3><p>Fragments become sentences and paragraphs. Copy it, add timestamps, or download a .txt.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Numbers</h2>
+    <p class="sub">Measured on a laptop RTX 3050 with 4 GB of memory.</p>
+    <div class="facts">
+      <div class="fact"><b>~35×</b><span>faster than real time on the GPU, so a one-minute reel takes about two seconds of listening.</span></div>
+      <div class="fact"><b>0</b><span>cloud APIs or accounts needed. Finished transcripts are cached, so a repeat link is instant.</span></div>
+      <div class="fact"><b>1 GB</b><span>of RAM, roughly, no matter how long the video is, because audio is processed in chunks.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Run it yourself</h2>
+    <p class="sub">It's a local tool, not a hosted website, so there's no live demo here. You need Python 3, ffmpeg and (ideally) an NVIDIA GPU.</p>
+<pre><span class="c"># start the app, then open http://127.0.0.1:8766</span>
+cd reel-transcript
+./run.sh</pre>
+    <p class="note">Some reels only download for a logged-in Instagram session; the app can read your browser's cookies for those. Made for personal use: please respect creators' rights.</p>
+  </section>
+
+  <footer>Part of the <a href="../index.html">Inspo Wall</a>.</footer>
+</div>
+</body>
+</html>
