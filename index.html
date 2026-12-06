@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inspo Wall — 16 sites</title>
+<title>Inspo Wall — 21 sites</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -62,7 +62,7 @@
 <div class="wrap">
   <header>
     <div class="kick">Web contest inspo wall</div>
-    <h1>Sixteen sites,<br>sixteen ways to <em>wow.</em></h1>
+    <h1>Twenty-one sites,<br>twenty-one ways to <em>wow.</em></h1>
     <p class="intro">Each site shows a different way to do scroll animation and 3D. Click one, scroll slowly, and notice what makes you go “ooh”. Then make it your own. Every site is a single <code style="font-size:15px">index.html</code> you can open and read.</p>
   </header>
 
@@ -116,7 +116,17 @@ const SITES = [
   { d: '16-longitude', n: 'The Slow Light', c: '#963a1a', theme: 'Long-form science essay', tags: ['Pure typography', 'Tufte margin notes', 'Night-reading mode'],
     steal: 'Self-hosted subset serif keeps <b>real small caps and old-style figures</b>, and dark mode drops the weight so light type doesn\'t bloom.' },
   { d: '17-reel-transcript', n: 'Reel Transcript', c: '#e1306c', theme: 'Local AI tool: Instagram reel to text', tags: ['Python', 'Whisper on GPU', 'Live progress (SSE)'],
-    steal: 'Paste a reel link and <b>the AI listens on my own graphics card</b>: no cloud, no account, about 35× faster than real time.' }
+    steal: 'Paste a reel link and <b>the AI listens on my own graphics card</b>: no cloud, no account, about 35× faster than real time.' },
+  { d: '18-ghost-signal', n: 'GHOST//SIGNAL', c: '#ffb000', theme: 'Hacker OS on an amber CRT', tags: ['Working fake shell', 'Boot sequence', 'Scanlines + phosphor glow'],
+    steal: 'A <b>terminal you can actually type in</b>: help, scan, decrypt, theme green, with history and Tab completion.' },
+  { d: '19-helios-mission', n: 'HELIOS-9', c: '#6fe3ff', theme: 'Deep-space mission control', tags: ['Canvas orbit sim', 'Target-lock HUD', 'Live countdown'],
+    steal: 'Moons and ships <b>orbit live in canvas</b>. Hover one to scan it, click to lock its telemetry into the HUD.' },
+  { d: '20-kagemori', n: 'KAGEMORI', c: '#ff2a6d', theme: 'Cyberpunk augment atelier', tags: ['Procedural skyline', 'Chromatic glitch type', 'Scroll-velocity marquees'],
+    steal: 'A <b>rain-soaked neon city generated in code</b> with mouse parallax, and marquees that skew with how fast you scroll.' },
+  { d: '21-vael-archive', n: 'The Vael Archive', c: '#5cf2d6', theme: 'Bioluminescent alien archive', tags: ['Flow-field particles', 'Generated alien script', 'Name translator'],
+    steal: 'Glowing filaments <b>bend around your cursor</b>, and you can type your name to see it written in an invented alien alphabet.' },
+  { d: '22-null-meridian', n: 'NULL MERIDIAN', c: '#ff9a3c', theme: 'Falling through a wormhole', tags: ['WebGL shader', 'Scroll-driven journey', 'Time-dilation HUD'],
+    steal: 'Scrolling <b>drops you through a live-rendered wormhole</b>: tunnel, burning accretion ring, white-out at the horizon, then new stars.' }
 ];
 const grid = document.getElementById('grid');
 grid.innerHTML = SITES.map((s, i) => `

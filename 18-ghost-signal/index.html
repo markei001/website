@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GHOST//SIGNAL</title>
+<meta name="description" content="GHOST//SIGNAL — a phosphor-lit operating system for people who read the source.">
+<meta name="theme-color" content="#0b0805">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ph:#ffb000; --ph-rgb:255,176,0;
+  --bg:#0b0805; --bg2:#120c05;
+  --dim:rgba(var(--ph-rgb),.55); --faint:rgba(var(--ph-rgb),.16);
+  --glow:0 0 1px rgba(var(--ph-rgb),.9),0 0 8px rgba(var(--ph-rgb),.45),0 0 22px rgba(var(--ph-rgb),.18);
+  --mono:'IBM Plex Mono',ui-monospace,'DejaVu Sans Mono',Menlo,Consolas,monospace;
+  --crt:'VT323','IBM Plex Mono',ui-monospace,monospace;
+}
+:root[data-theme="green"]{--ph:#5dff8a;--ph-rgb:93,255,138;--bg:#040a06;--bg2:#06110a}
+:root[data-theme="ice"]{--ph:#8fe9ff;--ph-rgb:143,233,255;--bg:#03070b;--bg2:#061019}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:var(--bg);color:var(--ph);font-family:var(--crt);font-size:22px;line-height:1.25;overflow-x:hidden;text-shadow:var(--glow);-webkit-font-smoothing:antialiased}
+::selection{background:var(--ph);color:var(--bg);text-shadow:none}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* ---------- CRT overlay ---------- */
+.crt::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
+  background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.28) 2px 3px);mix-blend-mode:multiply}
+.crt::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:51;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.65) 100%),
+             radial-gradient(ellipse at 50% 0%,rgba(var(--ph-rgb),.06),transparent 60%);
+  animation:flicker 6s infinite steps(1)}
+@keyframes flicker{0%,100%{opacity:1}47%{opacity:.92}48%{opacity:1}73%{opacity:.96}74%{opacity:1}}
+.sweep{position:fixed;left:0;right:0;height:18vh;top:-20vh;z-index:52;pointer-events:none;
+  background:linear-gradient(to bottom,transparent,rgba(var(--ph-rgb),.05),transparent);animation:sweep 7s linear infinite}
+@keyframes sweep{to{transform:translateY(140vh)}}
+body.glitch main{animation:jolt .45s steps(2) 1}
+@keyframes jolt{0%{transform:translate(0)}20%{transform:translate(-6px,2px) skewX(4deg);filter:hue-rotate(40deg)}40%{transform:translate(5px,-1px)}60%{transform:translate(-2px,0) skewX(-3deg)}100%{transform:none}}
+
+/* ---------- status bar ---------- */
+.bar{position:sticky;top:0;z-index:40;display:flex;gap:18px;align-items:center;justify-content:space-between;
+  padding:8px clamp(14px,3vw,32px);background:var(--bg);
+  border-bottom:1px solid var(--faint);font-size:18px}
+.bar .brand{letter-spacing:.12em}
+.bar nav{display:flex;gap:18px}
+.bar nav a{text-decoration:none;opacity:.75}
+.bar nav a:hover,.bar nav a:focus-visible{opacity:1;background:var(--ph);color:var(--bg);text-shadow:none;outline:none}
+.bar .meta{display:flex;gap:16px;opacity:.7}
+.blink{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ---------- terminal ---------- */
+.hero{min-height:calc(100svh - 44px);display:grid;place-items:center;padding:clamp(12px,3vw,40px)}
+.screen{width:min(1100px,100%);height:min(78svh,760px);position:relative;border:1px solid rgba(var(--ph-rgb),.35);
+  border-radius:18px;background:radial-gradient(ellipse at 50% 40%,var(--bg2),var(--bg) 75%);
+  box-shadow:0 0 0 6px rgba(0,0,0,.6),0 0 0 7px rgba(var(--ph-rgb),.12),0 0 80px rgba(var(--ph-rgb),.12),inset 0 0 120px rgba(0,0,0,.8);
+  overflow:hidden;display:flex;flex-direction:column}
+.screen header{display:flex;justify-content:space-between;padding:10px 18px;border-bottom:1px dashed var(--faint);font-size:17px;opacity:.8;gap:12px}
+#term{flex:1;overflow-y:auto;padding:16px 20px 24px;scrollbar-width:thin;scrollbar-color:var(--dim) transparent;cursor:text}
+#term .ln{white-space:pre-wrap;word-break:break-word;min-height:1.25em}
+#term .dim{opacity:.55}
+#term .inv{background:var(--ph);color:var(--bg);text-shadow:none;padding:0 4px}
+#term .ok{opacity:1}
+#term .err{color:#ff5a3c;text-shadow:0 0 8px rgba(255,90,60,.5)}
+.logo{font-family:'DejaVu Sans Mono',var(--mono);font-size:clamp(5.2px,1.9vw,15px);line-height:1.05;white-space:pre;margin:6px 0 10px;
+  text-shadow:0 0 6px rgba(var(--ph-rgb),.7),0 0 26px rgba(var(--ph-rgb),.35)}
+.prompt{display:flex;gap:10px;align-items:baseline;flex-wrap:nowrap}
+.prompt .ps{white-space:nowrap}
+.prompt input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--ph);font:inherit;text-shadow:var(--glow);caret-color:transparent}
+.prompt .wrap{position:relative;flex:1;display:flex;min-width:0}
+.caret{display:inline-block;width:.6em;height:1em;background:var(--ph);box-shadow:0 0 10px var(--ph);position:absolute;top:.15em;pointer-events:none;animation:blink 1s steps(1) infinite}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 18px;border-top:1px dashed var(--faint);font-size:17px}
+.chips button{border:1px solid var(--faint);padding:2px 10px;border-radius:3px}
+.chips button:hover,.chips button:focus-visible{background:var(--ph);color:var(--bg);text-shadow:none;outline:none}
+.hint{margin-top:18px;text-align:center;opacity:.6;font-size:18px}
+
+/* ---------- sections ---------- */
+section.pane{max-width:1100px;margin:0 auto;padding:clamp(60px,10vw,120px) clamp(16px,3vw,32px)}
+.kicker{opacity:.6;letter-spacing:.2em;font-size:18px}
+h2{font-size:clamp(44px,8vw,104px);line-height:.9;letter-spacing:.02em;margin:10px 0 28px;font-weight:400}
+h2 .inv{background:var(--ph);color:var(--bg);text-shadow:none;padding:0 .15em}
+.lead{font-family:var(--mono);font-size:clamp(15px,1.6vw,18px);line-height:1.75;max-width:62ch;text-shadow:0 0 6px rgba(var(--ph-rgb),.25);opacity:.92}
+.manifesto{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:start}
+.manifesto ol{list-style:none;counter-reset:m;display:grid;gap:18px}
+.manifesto li{counter-increment:m;display:grid;grid-template-columns:52px 1fr;font-family:var(--mono);font-size:15px;line-height:1.65;text-shadow:none;color:rgba(var(--ph-rgb),.88)}
+.manifesto li::before{content:"0" counter(m);font-family:var(--crt);font-size:30px;line-height:1;color:var(--ph);text-shadow:var(--glow)}
+.manifesto li b{display:block;font-weight:600;color:var(--ph)}
+
+.arsenal{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2px;background:var(--faint);border:1px solid var(--faint)}
+.tool{background:var(--bg);padding:26px 22px 30px;position:relative;transition:background .2s}
+.tool:hover{background:var(--bg2)}
+.tool pre{font-family:'DejaVu Sans Mono',var(--mono);font-size:13px;line-height:1.1;margin-bottom:18px;opacity:.9}
+.tool h3{font-weight:400;font-size:30px;letter-spacing:.04em}
+.tool p{font-family:var(--mono);font-size:14px;line-height:1.6;opacity:.75;text-shadow:none;margin-top:8px}
+.tool .tag{position:absolute;top:14px;right:16px;font-size:16px;opacity:.5}
+
+.ops{display:grid;grid-template-columns:1.2fr .8fr;gap:24px}
+.feed{border:1px solid var(--faint);height:380px;overflow:hidden;padding:14px 16px;font-family:var(--mono);font-size:13px;line-height:1.7;text-shadow:none;position:relative;
+  mask-image:linear-gradient(to bottom,transparent,#000 22%)}
+.feed div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed .t{opacity:.45}
+.stats{display:grid;gap:2px;background:var(--faint);border:1px solid var(--faint);align-content:start}
+.stat{background:var(--bg);padding:18px 20px}
+.stat .k{opacity:.55;font-size:17px;letter-spacing:.1em}
+.stat .v{font-size:48px;line-height:1}
+.meter{height:8px;margin-top:10px;background:repeating-linear-gradient(90deg,var(--faint) 0 6px,transparent 6px 8px)}
+.meter i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--ph) 0 6px,transparent 6px 8px);box-shadow:0 0 10px rgba(var(--ph-rgb),.6);transition:width 1s}
+
+.join{text-align:center}
+.join h2{margin-inline:auto}
+.big-cta{display:inline-block;margin-top:34px;padding:14px 26px;border:1px solid var(--ph);font-size:28px;letter-spacing:.08em;text-decoration:none;position:relative}
+.big-cta:hover,.big-cta:focus-visible{background:var(--ph);color:var(--bg);text-shadow:none;outline:none}
+footer{border-top:1px dashed var(--faint);padding:26px clamp(16px,3vw,32px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;opacity:.6;font-size:17px}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:760px){
+  body{font-size:19px}
+  .bar nav,.bar .meta .node{display:none}
+  .screen{height:82svh;border-radius:12px}
+  .screen header .r{display:none}
+  #term{padding:12px 12px 20px}
+  .manifesto,.ops{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .crt::after,.sweep,.blink,.caret{animation:none}
+  .sweep{display:none}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body class="crt">
+<div class="sweep" aria-hidden="true"></div>
+
+<div class="bar">
+  <span class="brand">GHOST//SIGNAL <span class="blink">▮</span></span>
+  <nav aria-label="Sections">
+    <a href="#manifesto">[manifesto]</a><a href="#arsenal">[arsenal]</a><a href="#ops">[live_ops]</a><a href="#join">[join]</a>
+  </nav>
+  <span class="meta"><span class="node">NODE 7F:A3</span><span id="clock">00:00:00</span></span>
+</div>
+
+<main>
+<section class="hero" aria-label="Interactive terminal">
+  <div>
+    <div class="screen" role="application" aria-label="GHOST//SIGNAL shell">
+      <header><span>tty0 — ghost@signal</span><span class="r">PHOSPHOR P3 · 80×25 · 9600 BAUD</span></header>
+      <div id="term" aria-live="polite"></div>
+      <div class="chips" aria-label="Quick commands">
+        <button data-cmd="help">help</button><button data-cmd="whoami">whoami</button><button data-cmd="scan">scan</button>
+        <button data-cmd="decrypt">decrypt</button><button data-cmd="ls">ls</button><button data-cmd="theme next">theme</button><button data-cmd="glitch">glitch</button>
+      </div>
+    </div>
+    <p class="hint">type <span class="inv" style="background:var(--ph);color:var(--bg);text-shadow:none;padding:0 4px">help</span> — or scroll to descend ↓</p>
+  </div>
+</section>
+
+<section class="pane" id="manifesto">
+  <div class="manifesto">
+    <div class="reveal">
+      <p class="kicker">// 01 — MANIFESTO</p>
+      <h2>WE READ<br>THE <span class="inv">SOURCE</span>.</h2>
+      <p class="lead">GHOST//SIGNAL is an operating system for the quiet hours. No feeds, no telemetry, no glossy chrome. Just a cursor that waits for you, a kernel you can read in an afternoon, and a network that forgets you the moment you log off.</p>
+    </div>
+    <ol class="reveal">
+      <li><span><b>Every byte is accountable.</b>The whole system fits in 4.2 MB and every line is signed, annotated and yours to audit.</span></li>
+      <li><span><b>Silence by default.</b>Nothing phones home. Outbound traffic is denied until you explicitly speak.</span></li>
+      <li><span><b>Ephemeral identity.</b>Each session forges a new keypair. When you log off, the ghost is gone.</span></li>
+      <li><span><b>The terminal is the interface.</b>Windows are a suggestion. Text is a contract.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="pane" id="arsenal">
+  <div class="reveal">
+    <p class="kicker">// 02 — ARSENAL</p>
+    <h2>SIX TOOLS.<br>NO BLOAT.</h2>
+  </div>
+  <div class="arsenal reveal">
+    <article class="tool"><span class="tag">v3.1</span><pre aria-hidden="true">┌─┐┌─┐
+│◉││◉│
+└─┘└─┘</pre><h3>WRAITH</h3><p>Onion-routed relay mesh. Your packets take the long way home and leave no footprints.</p></article>
+    <article class="tool"><span class="tag">v1.9</span><pre aria-hidden="true">╔═══╗
+║▓▓▓║
+╚═╤═╝</pre><h3>VAULT-K</h3><p>Sealed key store with deniable partitions. Two passphrases, two truths.</p></article>
+    <article class="tool"><span class="tag">v4.0</span><pre aria-hidden="true">  ╱╲
+ ╱◢◣╲
+╱────╲</pre><h3>PRISM</h3><p>Traffic shaper that disguises your signal as background noise from the cosmic microwave.</p></article>
+    <article class="tool"><span class="tag">v2.2</span><pre aria-hidden="true">░▒▓█▓▒░
+ ▓█▓▒░
+  ▒░</pre><h3>SHRED</h3><p>Seven-pass memory scrubber that runs on every logout, including the ones you didn't plan.</p></article>
+    <article class="tool"><span class="tag">v0.8β</span><pre aria-hidden="true">◇──◇──◇
+│  │  │
+◇──◆──◇</pre><h3>LATTICE</h3><p>Post-quantum handshake. Built for the decade when today's locks become tomorrow's toys.</p></article>
+    <article class="tool"><span class="tag">v5.5</span><pre aria-hidden="true">&gt;_ ▮
+ ┊
+ ┊</pre><h3>ECHO</h3><p>A shell with perfect recall, which it keeps only in RAM. Ctrl-D and it never happened.</p></article>
+  </div>
+</section>
+
+<section class="pane" id="ops">
+  <div class="reveal">
+    <p class="kicker">// 03 — LIVE OPS</p>
+    <h2>THE NETWORK<br>IS <span class="inv">AWAKE</span>.</h2>
+  </div>
+  <div class="ops reveal">
+    <div class="feed" id="feed" aria-label="Simulated network log"></div>
+    <div class="stats">
+      <div class="stat"><div class="k">ACTIVE GHOSTS</div><div class="v" id="s-ghosts">12,804</div><div class="meter"><i id="m1" style="width:64%"></i></div></div>
+      <div class="stat"><div class="k">RELAYS ONLINE</div><div class="v" id="s-relays">3,117</div><div class="meter"><i id="m2" style="width:81%"></i></div></div>
+      <div class="stat"><div class="k">BYTES FORGOTTEN TODAY</div><div class="v" id="s-bytes">9.41 TB</div><div class="meter"><i id="m3" style="width:47%"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="pane join" id="join">
+  <div class="reveal">
+    <p class="kicker">// 04 — TRANSMIT</p>
+    <h2>BECOME<br>A <span class="inv">GHOST</span>.</h2>
+    <p class="lead" style="margin-inline:auto">There is no sign-up form. There never will be. Open the shell, type <b>join</b>, and the system will forge you a one-time identity that only exists for as long as you're here.</p>
+    <a class="big-cta" href="#top" id="cta">&gt; RUN join_</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>GHOST//SIGNAL OS 7.3 · a work of fiction</span>
+  <span>no cookies · no trackers · no memory</span>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const term = document.getElementById('term');
+  const root = document.documentElement;
+  const sleep = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+
+  // ---------- clock ----------
+  const clock = document.getElementById('clock');
+  const tick = () => { clock.textContent = new Date().toTimeString().slice(0, 8); };
+  tick(); setInterval(tick, 1000);
+
+  // ---------- output helpers ----------
+  function line(text = '', cls = '') {
+    const d = document.createElement('div');
+    d.className = 'ln ' + cls;
+    d.textContent = text;
+    promptEl ? term.insertBefore(d, promptEl) : term.appendChild(d);
+    term.scrollTop = term.scrollHeight;
+    return d;
+  }
+  async function typeLine(text, cls = '', speed = 12) {
+    if (reduce) return line(text, cls);
+    const d = line('', cls);
+    for (let i = 0; i < text.length; i += 2) { d.textContent = text.slice(0, i + 2); await sleep(speed); term.scrollTop = term.scrollHeight; }
+    return d;
+  }
+  async function lines(arr, gap = 35, cls = '') { for (const t of arr) { line(t, cls); await sleep(gap); } }
+
+  const LOGO =
+` ██████╗ ██╗  ██╗ ██████╗ ███████╗████████╗
+██╔════╝ ██║  ██║██╔═══██╗██╔════╝╚══██╔══╝
+██║  ███╗███████║██║   ██║███████╗   ██║
+██║   ██║██╔══██║██║   ██║╚════██║   ██║
+╚██████╔╝██║  ██║╚██████╔╝███████║   ██║
+ ╚═════╝ ╚═╝  ╚═╝ ╚═════╝ ╚══════╝   ╚═╝   //SIGNAL`;
+
+  // ---------- file system ----------
+  const FS = {
+    'readme.txt': ['GHOST//SIGNAL OS 7.3 "Lantern"', '', 'You are logged in as a ghost. Nothing you do here is remembered.', 'Try: cat manifesto.txt · scan · decrypt · theme green'],
+    'manifesto.txt': ['1. Every byte is accountable.', '2. Silence by default.', '3. Ephemeral identity.', '4. The terminal is the interface.'],
+    'ops.log': ['[03:14:07] relay 0x2F handshake ok', '[03:14:09] lattice key rotated', '[03:14:12] 41 ghosts dissolved at dawn (UTC)', '[03:14:15] all quiet on the wire'],
+    '.signal': ['-----BEGIN GHOST MESSAGE-----', 'If you found this, you were meant to.', 'Run `decrypt` and listen.', '-----END GHOST MESSAGE-----'],
+  };
+
+  const THEMES = ['amber', 'green', 'ice'];
+  let themeIdx = 0;
+  const history = []; let hIdx = 0;
+
+  const COMMANDS = {
+    help: async () => lines([
+      'AVAILABLE COMMANDS',
+      '  help            this list',
+      '  whoami          reveal your ephemeral identity',
+      '  ls / cat <f>    browse the ghost filesystem',
+      '  scan            sweep the local mesh for relays',
+      '  decrypt         decode the intercepted transmission',
+      '  theme [name]    amber | green | ice | next',
+      '  glitch          destabilise the display',
+      '  goto <section>  manifesto | arsenal | ops | join',
+      '  join            forge a one-time identity',
+      '  clear           wipe the screen',
+    ], 18),
+    whoami: async () => {
+      const hex = () => Math.floor(Math.random() * 65536).toString(16).padStart(4, '0').toUpperCase();
+      await lines([`ghost-${hex()}`, `  key   : ed25519:${hex()}${hex()}…${hex()}`, `  born  : ${new Date().toISOString().slice(11, 19)} UTC`, '  ttl   : until you leave', '  trace : none'], 60);
+    },
+    ls: async () => line(Object.keys(FS).join('    ')),
+    cat: async (arg) => {
+      if (!arg) return line('cat: missing file operand', 'err');
+      if (!FS[arg]) return line(`cat: ${arg}: no such file`, 'err');
+      await lines(FS[arg], 40);
+    },
+    scan: async () => {
+      line('sweeping mesh 10.77.0.0/16 …', 'dim');
+      const hosts = ['wraith-relay', 'vault-k', 'lattice-gw', 'echo-node', 'prism-edge', 'null-route'];
+      for (const h of hosts) {
+        const d = line('');
+        const ip = `10.77.${(Math.random() * 255) | 0}.${(Math.random() * 255) | 0}`;
+        for (let p = 0; p <= 20; p += reduce ? 20 : 4) {
+          d.textContent = `${ip.padEnd(15)} [${'█'.repeat(p)}${'░'.repeat(20 - p)}] ${h}`;
+          await sleep(28);
+        }
+        d.textContent += h === 'null-route' ? '  ✕ dark' : '  ✓ open';
+      }
+      line('6 hosts · 5 relays reachable · 0 observers detected', 'ok');
+    },
+    decrypt: async () => {
+      const msg = 'THE SIGNAL IS NOT A PLACE. IT IS A HABIT OF ATTENTION.';
+      const glyphs = '▓▒░█<>/\\|#$%&*01';
+      const d = line('');
+      const frames = reduce ? 1 : 26;
+      for (let f = 0; f <= frames; f++) {
+        const solved = Math.floor((f / frames) * msg.length);
+        d.textContent = msg.split('').map((c, i) => i < solved || c === ' ' ? c : glyphs[(Math.random() * glyphs.length) | 0]).join('');
+        await sleep(45);
+      }
+      line('— decrypted with lattice key, 0.42s', 'dim');
+    },
+    theme: async (arg) => {
+      if (!arg || arg === 'next') themeIdx = (themeIdx + 1) % THEMES.length;
+      else if (THEMES.includes(arg)) themeIdx = THEMES.indexOf(arg);
+      else return line(`theme: unknown phosphor "${arg}"`, 'err');
+      const t = THEMES[themeIdx];
+      t === 'amber' ? root.removeAttribute('data-theme') : root.setAttribute('data-theme', t);
+      const meta = { amber: '#0b0805', green: '#040a06', ice: '#03070b' }[t];
+      document.querySelector('meta[name=theme-color]').content = meta;
+      line(`phosphor set to ${t.toUpperCase()}`);
+    },
+    glitch: async () => {
+      document.body.classList.remove('glitch'); void document.body.offsetWidth;
+      document.body.classList.add('glitch');
+      line('display destabilised. recalibrating…', 'dim');
+    },
+    goto: async (arg) => {
+      const map = { manifesto: 'manifesto', arsenal: 'arsenal', ops: 'ops', join: 'join' };
+      if (!map[arg]) return line('goto: try manifesto | arsenal | ops | join', 'err');
+      document.getElementById(map[arg]).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+      line(`→ ${arg}`);
+    },
+    join: async () => {
+      line('forging identity…', 'dim');
+      await COMMANDS.whoami();
+      await typeLine('welcome, ghost. you were never here.', 'ok', 22);
+    },
+    sudo: async () => line('nice try. there is no root here. only ghosts.', 'err'),
+    clear: async () => { [...term.querySelectorAll('.ln,.logo')].forEach(n => n.remove()); },
+    exit: async () => line('you cannot leave what you never entered.', 'dim'),
+  };
+
+  // ---------- prompt ----------
+  let promptEl = null, input, caret, busy = false;
+  function makePrompt() {
+    promptEl = document.createElement('div');
+    promptEl.className = 'prompt';
+    promptEl.innerHTML = '<span class="ps">ghost@signal:~$</span><span class="wrap"><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Command input"><span class="caret"></span></span>';
+    term.appendChild(promptEl);
+    input = promptEl.querySelector('input');
+    caret = promptEl.querySelector('.caret');
+    const measure = document.createElement('span');
+    measure.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;font:inherit';
+    promptEl.querySelector('.wrap').appendChild(measure);
+    const place = () => { measure.textContent = input.value.slice(0, input.selectionStart ?? input.value.length); caret.style.left = measure.offsetWidth + 'px'; };
+    input.addEventListener('input', place);
+    input.addEventListener('keyup', place);
+    input.addEventListener('click', place);
+    input.addEventListener('keydown', onKey);
+    input._place = place;
+    place();
+  }
+  async function run(raw) {
+    const cmdline = raw.trim();
+    line(`ghost@signal:~$ ${cmdline}`);
+    if (!cmdline) return;
+    history.push(cmdline); hIdx = history.length;
+    const [name, ...args] = cmdline.split(/\s+/);
+    const fn = COMMANDS[name.toLowerCase()];
+    busy = true; promptEl.style.visibility = 'hidden';
+    try { fn ? await fn(args.join(' ')) : line(`${name}: command not found — try "help"`, 'err'); }
+    finally { busy = false; promptEl.style.visibility = ''; term.scrollTop = term.scrollHeight; }
+  }
+  function onKey(e) {
+    if (busy) { e.preventDefault(); return; }
+    if (e.key === 'Enter') { const v = input.value; input.value = ''; input._place(); run(v); }
+    else if (e.key === 'ArrowUp') { if (hIdx > 0) { hIdx--; input.value = history[hIdx]; } e.preventDefault(); setTimeout(input._place); }
+    else if (e.key === 'ArrowDown') { hIdx = Math.min(history.length, hIdx + 1); input.value = history[hIdx] || ''; e.preventDefault(); setTimeout(input._place); }
+    else if (e.key === 'Tab') {
+      e.preventDefault();
+      const [n, a] = input.value.split(/\s+/);
+      if (a !== undefined) { const f = Object.keys(FS).find(k => k.startsWith(a)); if (f) input.value = `${n} ${f}`; }
+      else { const c = Object.keys(COMMANDS).find(k => k.startsWith(n)); if (c) input.value = c + ' '; }
+      input._place();
+    } else if (e.key === 'l' && e.ctrlKey) { e.preventDefault(); COMMANDS.clear(); }
+  }
+  term.addEventListener('click', () => { if (!getSelection().toString()) input && input.focus({ preventScroll: true }); });
+  document.querySelectorAll('.chips button').forEach(b => b.addEventListener('click', () => { if (!busy && input) run(b.dataset.cmd); }));
+  document.getElementById('cta').addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector('.hero').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    setTimeout(() => { if (!busy && input) run('join'); }, reduce ? 0 : 600);
+  });
+
+  // ---------- boot ----------
+  (async function boot() {
+    const bios = [
+      'GSBIOS (C) 2093 GHOST//SIGNAL COLLECTIVE',
+      'CPU0 : NEUROMORPHIC 64-CORE @ 7.77 GHz ........ OK',
+      'MEM  : 65536 MB ECC ......................... OK',
+      'LATTICE ENTROPY POOL ........................ SEEDED',
+      'MOUNT /dev/ghost0 (ramfs, ephemeral) ........ OK',
+      'NETWORK: joining mesh via 3 blind relays .... OK',
+      'TELEMETRY ................................... DISABLED',
+    ];
+    const narrow = term.clientWidth < 620;
+    for (const b of bios) { await typeLine(narrow ? b.replace(/\s\.{2,}\s/, ' · ') : b, 'dim', 6); await sleep(70); }
+    await sleep(200);
+    const logo = document.createElement('pre');
+    logo.className = 'logo'; logo.setAttribute('aria-label', 'GHOST SIGNAL'); logo.textContent = LOGO;
+    term.appendChild(logo);
+    line('');
+    await typeLine('welcome back. nobody is watching. type "help" to begin.', '', 16);
+    line('');
+    makePrompt();
+    if (matchMedia('(pointer:fine)').matches) input.focus({ preventScroll: true });
+  })();
+
+  // ---------- live feed ----------
+  const feed = document.getElementById('feed');
+  const verbs = ['handshake', 'relay hop', 'key rotate', 'ghost dissolved', 'packet padded', 'route shuffled', 'observer evaded', 'entropy refill', 'mesh heartbeat'];
+  const nodes = ['WRAITH-04', 'LATTICE-GW', 'PRISM-11', 'ECHO-7', 'VAULT-K', 'NODE-7F', 'RELAY-0x2F', 'SHRED-D'];
+  function feedLine() {
+    const d = document.createElement('div');
+    const v = verbs[(Math.random() * verbs.length) | 0], n = nodes[(Math.random() * nodes.length) | 0];
+    const ms = (Math.random() * 90 + 4).toFixed(1);
+    d.innerHTML = `<span class="t">${new Date().toISOString().slice(11, 23)}</span>  ${n.padEnd(11, ' ')} ${v} · ${ms}ms`;
+    feed.appendChild(d);
+    while (feed.children.length > 40) feed.firstChild.remove();
+    feed.scrollTop = feed.scrollHeight;
+  }
+  for (let i = 0; i < 22; i++) feedLine();
+  const stat = (id, base, spread, fmt) => { document.getElementById(id).textContent = fmt(base + (Math.random() - .5) * spread); };
+  let feedTimer = null;
+  const startFeed = () => {
+    if (feedTimer || reduce) return;
+    feedTimer = setInterval(() => {
+      feedLine();
+      stat('s-ghosts', 12804, 300, v => Math.round(v).toLocaleString('en-US'));
+      stat('s-relays', 3117, 40, v => Math.round(v).toLocaleString('en-US'));
+      stat('s-bytes', 9.41, .3, v => v.toFixed(2) + ' TB');
+      ['m1', 'm2', 'm3'].forEach(m => document.getElementById(m).style.width = (40 + Math.random() * 50) + '%');
+    }, 700);
+  };
+  const stopFeed = () => { clearInterval(feedTimer); feedTimer = null; };
+  document.addEventListener('visibilitychange', () => document.hidden ? stopFeed() : startFeed());
+  startFeed();
+
+  // ---------- reveals ----------
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>

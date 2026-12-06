@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAGEMORI Augment Atelier</title>
+<meta name="description" content="KAGEMORI — bespoke cybernetics from Level -44, Neo-Kowloon. Flesh is a draft.">
+<meta name="theme-color" content="#09090b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#09090b; --ink:#f4f1ea; --mute:#8b8794;
+  --mag:#ff2a6d; --yel:#f5ff3b; --cyn:#05d9e8; --vio:#7b2cff;
+  --display:'Anton','Impact','Arial Narrow',sans-serif; --ui:'Chakra Petch',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:var(--ui);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--yel);color:#000}
+a{color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.noise{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain .6s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-4%)}75%{transform:translate(-1%,3%)}}
+
+/* ---------- header ---------- */
+.top{position:fixed;inset:0 0 auto;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,3vw,40px);mix-blend-mode:difference}
+.brand{font-family:var(--display);font-size:26px;letter-spacing:.04em;display:flex;gap:10px;align-items:center}
+.brand sup{font-family:var(--ui);font-size:10px;letter-spacing:.2em;border:1px solid currentColor;padding:2px 5px;line-height:1}
+.top nav{display:flex;gap:30px;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+.top nav a{text-decoration:none;position:relative}
+.top nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:2px;background:currentColor;transition:right .25s}
+.top nav a:hover::after,.top nav a:focus-visible::after{right:0}
+.top .book{border:1.5px solid currentColor;padding:9px 16px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;isolation:isolate}
+#city{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(9,9,11,0) 40%,rgba(9,9,11,.85) 85%,var(--bg))}
+.hero .meta{position:absolute;top:90px;left:clamp(16px,3vw,40px);font-size:12px;letter-spacing:.22em;line-height:2;color:var(--mute);text-transform:uppercase}
+.hero .meta b{color:var(--yel);font-weight:500}
+.hero h1{position:absolute;left:clamp(12px,2.6vw,36px);bottom:clamp(40px,7vh,90px);font-family:var(--display);font-weight:400;
+  font-size:clamp(72px,15.5vw,260px);line-height:.84;letter-spacing:-.01em;text-transform:uppercase}
+.glitch{position:relative;display:inline-block}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none}
+.glitch::before{color:var(--mag);transform:translate(var(--gx,-3px),0);mix-blend-mode:screen;clip-path:inset(0 0 0 0);animation:g1 3.2s infinite steps(1)}
+.glitch::after{color:var(--cyn);transform:translate(calc(var(--gx,-3px) * -1),0);mix-blend-mode:screen;animation:g2 2.7s infinite steps(1)}
+@keyframes g1{0%{clip-path:inset(12% 0 70% 0)}8%{clip-path:inset(60% 0 12% 0);transform:translate(-9px,0)}16%{clip-path:inset(0 0 100% 0)}50%{clip-path:inset(40% 0 44% 0);transform:translate(6px,0)}54%{clip-path:inset(0 0 100% 0)}}
+@keyframes g2{0%{clip-path:inset(80% 0 4% 0)}10%{clip-path:inset(0 0 100% 0)}40%{clip-path:inset(22% 0 60% 0);transform:translate(8px,0)}44%{clip-path:inset(0 0 100% 0)}80%{clip-path:inset(66% 0 20% 0);transform:translate(-5px,0)}84%{clip-path:inset(0 0 100% 0)}}
+.hero h1 .y{color:var(--yel)}
+.badge{position:absolute;right:clamp(16px,4vw,60px);bottom:clamp(50px,9vh,110px);width:clamp(110px,12vw,170px);aspect-ratio:1;animation:spin 18s linear infinite}
+.badge text{font-family:var(--ui);font-size:10.4px;letter-spacing:3.1px;fill:var(--ink);font-weight:700}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge-core{position:absolute;right:clamp(16px,4vw,60px);bottom:clamp(50px,9vh,110px);width:clamp(110px,12vw,170px);aspect-ratio:1;display:grid;place-items:center;font-family:var(--display);font-size:clamp(28px,3vw,44px);color:var(--mag)}
+
+/* ---------- marquees ---------- */
+.bands{position:relative;z-index:2;overflow:hidden;padding:40px 0 30px;margin:-40px 0 -30px}
+.band{position:relative;z-index:2;overflow:hidden;white-space:nowrap;padding:14px 0;font-family:var(--display);font-size:clamp(28px,4vw,54px);text-transform:uppercase;line-height:1}
+.band.yel{background:var(--yel);color:#000;transform:rotate(-2.4deg) scale(1.06);margin:20px 0 -30px}
+.band.mag{background:var(--mag);color:var(--bg);transform:rotate(1.8deg) scale(1.06);margin-top:-10px}
+.band .track{display:inline-flex;gap:40px;will-change:transform}
+.band .track span{display:inline-flex;align-items:center;gap:40px}
+.band .track span::after{content:"✕";font-size:.6em}
+
+/* ---------- catalog ---------- */
+section{position:relative;z-index:1}
+.wrap{max-width:1400px;margin:0 auto;padding:clamp(90px,12vw,170px) clamp(16px,3vw,40px)}
+.label{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mag);display:flex;gap:14px;align-items:center}
+.label::before{content:"";width:10px;height:10px;background:var(--mag);clip-path:polygon(0 0,100% 50%,0 100%)}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(54px,9vw,150px);line-height:.88;text-transform:uppercase;margin:16px 0 56px}
+h2 .out{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.catalog{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.item{position:relative;background:#111115;border:1px solid #222;padding:24px 22px 26px;overflow:hidden;
+  clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px));transition:transform .35s cubic-bezier(.2,.8,.2,1),background .35s}
+.item:hover,.item:focus-within{transform:translateY(-6px);background:#16161c}
+.item .idx{font-family:var(--display);font-size:64px;line-height:1;color:transparent;-webkit-text-stroke:1px #3a3a44;position:absolute;right:18px;top:12px}
+.item .art{height:190px;display:grid;place-items:center;margin:8px 0 20px;position:relative}
+.item .art svg{width:150px;height:150px;overflow:visible;transition:filter .3s}
+.item:hover .art svg{filter:drop-shadow(3px 0 0 var(--mag)) drop-shadow(-3px 0 0 var(--cyn))}
+.item .tier{display:inline-block;font-size:10px;letter-spacing:.24em;padding:4px 8px;background:var(--yel);color:#000;font-weight:700}
+.item h3{font-family:var(--display);font-weight:400;font-size:34px;text-transform:uppercase;margin:12px 0 8px;letter-spacing:.01em}
+.item p{color:var(--mute);font-size:14px;line-height:1.55}
+.item .row{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:16px;border-top:1px dashed #2c2c35}
+.item .price{font-family:var(--display);font-size:24px;color:var(--yel)}
+.item .add{font-size:11px;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--ink);padding:7px 10px;font-weight:700}
+.item .add:hover,.item .add:focus-visible{background:var(--mag);border-color:var(--mag);color:#000;outline:none}
+
+/* ---------- manifesto ---------- */
+.manifesto{font-family:var(--display);font-size:clamp(40px,6.6vw,112px);line-height:.98;text-transform:uppercase;max-width:15ch}
+.manifesto .w{opacity:.14;transition:opacity .4s,color .4s}
+.manifesto .w.on{opacity:1}
+.manifesto .w.hot.on{color:var(--mag)}
+.manifesto .w.acid.on{color:var(--yel)}
+.split{display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(30px,6vw,90px);align-items:end}
+.facts{display:grid;gap:0;border-top:1px solid #2a2a33}
+.fact{display:flex;justify-content:space-between;align-items:baseline;padding:20px 0;border-bottom:1px solid #2a2a33}
+.fact b{font-family:var(--display);font-size:clamp(40px,4.6vw,68px);font-weight:400}
+.fact span{font-size:12px;letter-spacing:.22em;color:var(--mute);text-transform:uppercase;text-align:right;max-width:18ch}
+
+/* ---------- cta ---------- */
+.cta{text-align:center;overflow:hidden}
+.cta h2{font-size:clamp(70px,16vw,280px);margin:20px 0 40px;line-height:.82}
+.cta .btn{display:inline-flex;gap:16px;align-items:center;background:var(--mag);color:#000;padding:22px 34px;font-size:15px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);transition:background .2s,transform .2s}
+.cta .btn:hover,.cta .btn:focus-visible{background:var(--yel);transform:translateY(-3px);outline:none}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,calc(100% + 60px));visibility:hidden;z-index:70;background:var(--yel);color:#000;padding:14px 22px;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;transition:transform .35s cubic-bezier(.2,.8,.2,1);max-width:calc(100% - 32px);text-align:center}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:26px clamp(16px,3vw,40px);border-top:1px solid #222;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+
+/* ---------- cursor ---------- */
+.cursor{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--yel);z-index:80;pointer-events:none;mix-blend-mode:difference;
+  transition:width .2s,height .2s,margin .2s,background .2s,opacity .3s;display:none;opacity:0}
+.cursor.live{opacity:1}
+.cursor.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:var(--yel)}
+@media (pointer:fine){.cursor{display:block}}
+
+.reveal{opacity:0;transform:translateY(40px) skewY(2deg);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:1100px){.catalog{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .top nav{display:none}
+  .hero .meta{top:76px}
+  .catalog{grid-template-columns:1fr}
+  .badge,.badge-core{bottom:auto;top:84px;right:16px;width:96px}
+  .badge-core{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  .noise,.badge,.glitch::before,.glitch::after{animation:none}
+  .glitch::before,.glitch::after{display:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  .manifesto .w{opacity:1}
+}
+</style>
+</head>
+<body>
+<div class="noise" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+
+<header class="top">
+  <span class="brand">KAGEMORI<sup>L-44</sup></span>
+  <nav aria-label="Sections"><a href="#catalog">Catalog</a><a href="#creed">Creed</a><a href="#fitting">Fitting</a></nav>
+  <a class="book" href="#fitting">Book fitting</a>
+</header>
+
+<main>
+<section class="hero" aria-label="Introduction">
+  <canvas id="city" aria-hidden="true"></canvas>
+  <div class="meta">Neo-Kowloon / District 9<br>Level <b>-44</b> · Stall 3A<br><span id="stamp">2099.11.03 — 23:41</span></div>
+  <h1><span class="glitch" data-text="Flesh is">Flesh is</span><br><span class="glitch y" data-text="a draft.">a draft.</span></h1>
+  <svg class="badge" viewBox="0 0 100 100" aria-hidden="true">
+    <defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
+    <text><textPath href="#circ">OPEN 24/7 · NO QUESTIONS · CASH OR KARMA · </textPath></text>
+  </svg>
+  <div class="badge-core" aria-hidden="true">✦</div>
+</section>
+
+<div class="bands"><div class="band yel" aria-hidden="true"><div class="track" data-speed="1"></div></div>
+<div class="band mag" aria-hidden="true"><div class="track" data-speed="-1.3"></div></div></div>
+
+<section id="catalog">
+  <div class="wrap">
+    <div class="reveal"><span class="label">Season 99 catalog</span>
+    <h2>Upgrades for<br><span class="out">the unfinished</span></h2></div>
+    <div class="catalog" id="items"></div>
+  </div>
+</section>
+
+<section id="creed">
+  <div class="wrap split">
+    <p class="manifesto" id="manifesto">We don't fix bodies. We <span class="hot">finish</span> them. Every line of chrome is hand-cut, tuned to your <span class="acid">nervous system</span>, and signed by the surgeon who made it. No firmware leashes. No corporate kill switch. Your body. Your beta.</p>
+    <div class="facts reveal">
+      <div class="fact"><b>14,200</b><span>Implants fitted since the Blackout</span></div>
+      <div class="fact"><b>0</b><span>Remote kill switches. Ever.</span></div>
+      <div class="fact"><b>3h 12m</b><span>Average chair-to-street time</span></div>
+      <div class="fact"><b>99.7%</b><span>Neural sync on first boot</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="fitting">
+  <div class="wrap reveal">
+    <span class="label" style="justify-content:center">Chair 3 is warm</span>
+    <h2><span class="glitch" data-text="Become">Become</span><br><span class="out">more.</span></h2>
+    <button class="btn" id="bookBtn">Reserve a fitting <span aria-hidden="true">→</span></button>
+  </div>
+</section>
+</main>
+
+<footer><span>KAGEMORI Augment Atelier · fiction</span><span>Level -44 · Neo-Kowloon · 2099</span></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- skyline ----------
+  const cv = document.getElementById('city'), ctx = cv.getContext('2d');
+  let W, H, DPR, layers = [], drops = [], signs = [], mx = 0, tmx = 0;
+  const NEON = ['#ff2a6d', '#05d9e8', '#f5ff3b', '#7b2cff', '#ff7ad9'];
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+
+  function buildLayer(depth) {
+    const c = document.createElement('canvas');
+    const lw = W * 1.15;
+    c.width = lw * DPR; c.height = H * DPR;
+    const g = c.getContext('2d'); g.scale(DPR, DPR);
+    const base = [.30, .45, .62][depth];        // min building height fraction
+    const shade = ['#15122a', '#100e1e', '#0a0a10'][depth];
+    const winA = [.25, .45, .7][depth];
+    let x = -20;
+    const out = { canvas: c, w: lw, depth, flick: [] };
+    while (x < lw) {
+      const bw = rnd(40, 120) * (1 + depth * .35);
+      const bh = H * rnd(base, base + .38);
+      const top = H - bh;
+      g.fillStyle = shade; g.fillRect(x, top, bw, bh);
+      // antenna / setback
+      if (Math.random() < .35) { g.fillRect(x + bw * .4, top - rnd(20, 70), 3, 70); }
+      if (Math.random() < .3) { g.fillRect(x + bw * .15, top - 18, bw * .7, 18); }
+      // windows
+      const cw = 4 + depth, ch = 6 + depth, gap = 5 + depth * 2;
+      for (let wy = top + 12; wy < H - 10; wy += ch + gap) {
+        for (let wx = x + 8; wx < x + bw - 8; wx += cw + gap) {
+          if (Math.random() < .28) {
+            const warm = Math.random() < .7;
+            g.fillStyle = warm ? `rgba(255,190,120,${winA * rnd(.3, 1)})` : `rgba(120,220,255,${winA * rnd(.3, 1)})`;
+            g.fillRect(wx, wy, cw, ch);
+            if (Math.random() < .015) out.flick.push({ x: wx, y: wy, w: cw, h: ch });
+          }
+        }
+      }
+      // neon signs on near layers
+      if (depth > 0 && Math.random() < .4) {
+        const col = NEON[(Math.random() * NEON.length) | 0];
+        const vertical = Math.random() < .6;
+        const sw = vertical ? 10 + depth * 4 : bw * .6, sh = vertical ? rnd(60, 160) : 14 + depth * 3;
+        signs.push({ layer: depth, x: x + (vertical ? bw - sw - 6 : bw * .2), y: top + rnd(20, bh * .4), w: sw, h: sh, col, ph: Math.random() * 6 });
+      }
+      x += bw + rnd(2, 18);
+    }
+    return out;
+  }
+
+  function resize() {
+    DPR = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * DPR; cv.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    signs = [];
+    layers = [0, 1, 2].map(buildLayer);
+    drops = Array.from({ length: Math.round(W / 6) }, () => ({ x: rnd(0, W), y: rnd(0, H), l: rnd(10, 26), v: rnd(700, 1200) }));
+  }
+
+  let t = 0, last = performance.now(), raf, running = false;
+  function draw(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now; t += dt;
+    mx += (tmx - mx) * .06;
+    // sky
+    const sky = ctx.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, '#07060d'); sky.addColorStop(.55, '#1a0a26'); sky.addColorStop(.85, '#3a0d33'); sky.addColorStop(1, '#09090b');
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+    // haze glow
+    const hz = ctx.createRadialGradient(W * .7, H * .75, 10, W * .7, H * .75, W * .6);
+    hz.addColorStop(0, 'rgba(255,42,109,.28)'); hz.addColorStop(1, 'rgba(255,42,109,0)');
+    ctx.fillStyle = hz; ctx.fillRect(0, 0, W, H);
+    // layers + signs
+    for (const L of layers) {
+      const off = -W * .075 + mx * (12 + L.depth * 26);
+      ctx.drawImage(L.canvas, off, 0, L.w, H);
+      for (const f of L.flick) if (Math.sin(t * 7 + f.x) > .7) { ctx.fillStyle = 'rgba(9,9,11,.9)'; ctx.fillRect(f.x + off, f.y, f.w, f.h); }
+      for (const s of signs) if (s.layer === L.depth) {
+        const on = Math.sin(t * 2 + s.ph) > -.85 || Math.random() < .5;
+        if (!on) continue;
+        ctx.save();
+        ctx.shadowColor = s.col; ctx.shadowBlur = 18; ctx.fillStyle = s.col; ctx.globalAlpha = .85;
+        ctx.fillRect(s.x + off, s.y, s.w, s.h);
+        ctx.globalAlpha = .12; ctx.fillRect(s.x + off - 20, s.y + s.h, s.w + 40, H);   // light spill
+        ctx.restore();
+      }
+    }
+    // rain
+    ctx.strokeStyle = 'rgba(180,200,255,.22)'; ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (const d of drops) {
+      d.y += d.v * dt; d.x -= d.v * dt * .12;
+      if (d.y > H) { d.y = -20; d.x = rnd(0, W * 1.1); }
+      ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - d.l * .12, d.y + d.l);
+    }
+    ctx.stroke();
+    if (running) raf = requestAnimationFrame(draw);
+  }
+  const play = () => { if (running || reduce) return; running = true; last = performance.now(); raf = requestAnimationFrame(draw); };
+  const pause = () => { running = false; cancelAnimationFrame(raf); };
+  resize(); draw(performance.now());
+  addEventListener('resize', () => { resize(); draw(performance.now()); });
+  new IntersectionObserver(([e]) => e.isIntersecting && !document.hidden ? play() : pause()).observe(cv);
+  document.addEventListener('visibilitychange', () => document.hidden ? pause() : (cv.getBoundingClientRect().bottom > 0 && play()));
+  addEventListener('pointermove', e => {
+    tmx = (e.clientX / innerWidth - .5) * 2;
+    document.documentElement.style.setProperty('--gx', (tmx * -6).toFixed(1) + 'px');
+  });
+
+  // ---------- timestamp ----------
+  const stamp = document.getElementById('stamp');
+  setInterval(() => { const d = new Date(); stamp.textContent = `2099.11.03 — ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}`; }, 1000);
+
+  // ---------- marquees (scroll-velocity reactive) ----------
+  const phrases = [['Chrome is cheap', 'Souls are expensive', 'No firmware leashes', 'Walk-ins welcome'], ['Optics', 'Reflex lace', 'Dermal plate', 'Neural sync', 'Grip servos', 'Night eyes']];
+  const tracks = [...document.querySelectorAll('.band .track')];
+  tracks.forEach((tr, i) => {
+    const html = phrases[i].map(p => `<span>${p}</span>`).join('');
+    tr.innerHTML = html.repeat(6);
+    tr._x = 0;
+  });
+  let lastY = scrollY, vel = 0;
+  function marquee() {
+    const dy = scrollY - lastY; lastY = scrollY;
+    vel += (dy - vel) * .1;
+    tracks.forEach(tr => {
+      const sp = +tr.dataset.speed;
+      tr._x -= (1.2 + Math.abs(vel) * .35) * sp;
+      const half = tr.scrollWidth / 2;
+      if (tr._x < -half) tr._x += half; if (tr._x > 0) tr._x -= half;
+      tr.style.transform = `translateX(${tr._x}px) skewX(${Math.max(-12, Math.min(12, vel * -.4))}deg)`;
+    });
+    if (!document.hidden) requestAnimationFrame(marquee); else setTimeout(marquee, 500);
+  }
+  if (!reduce) marquee();
+
+  // ---------- catalog ----------
+  const items = [
+    { name: 'Nightjar Optics', tier: 'TIER S', price: '¥ 48,000', desc: 'Low-light retinal stack with a 12× zoom and a thermal overlay you can blink on and off.',
+      svg: `<circle cx="75" cy="75" r="56"/><circle cx="75" cy="75" r="34" stroke="#ff2a6d"/><circle cx="75" cy="75" r="12" fill="#f5ff3b" stroke="none"/><path d="M19 75h22M109 75h22M75 19v22M75 109v22"/><path d="M40 40l10 10M110 110l-10-10" stroke="#05d9e8"/>` },
+    { name: 'Reflex Lace', tier: 'TIER A', price: '¥ 31,500', desc: 'Spinal mesh that shaves 140 ms off your reaction time. Side effects include winning arguments.',
+      svg: `<path d="M75 10v130"/>${Array.from({ length: 9 }, (_, i) => `<path d="M${55 - (i % 2) * 8} ${18 + i * 14}h${40 + (i % 2) * 16}" ${i % 3 === 0 ? 'stroke="#ff2a6d"' : ''}/>`).join('')}<circle cx="75" cy="10" r="5" fill="#f5ff3b" stroke="none"/>` },
+    { name: 'Gripwire Arm', tier: 'TIER S', price: '¥ 92,000', desc: 'Carbon-weave forearm with 600 kg grip and a hidden compartment. We never ask what goes in it.',
+      svg: `<path d="M30 130l30-60 40-14 20 14"/><path d="M60 70l14 46-44 14"/><circle cx="60" cy="70" r="8" stroke="#05d9e8"/><circle cx="100" cy="56" r="6"/><path d="M120 70l12-10M120 70l14 2M120 70l8 12" stroke="#ff2a6d"/><path d="M42 104h26" stroke="#f5ff3b"/>` },
+    { name: 'Halo Interface', tier: 'TIER B', price: '¥ 12,800', desc: 'Neural lace crown for direct-to-cortex messaging. Mute button included. You will need it.',
+      svg: `<ellipse cx="75" cy="60" rx="58" ry="18"/><ellipse cx="75" cy="60" rx="40" ry="11" stroke="#ff2a6d"/><path d="M30 70q45 70 90 0" /><path d="M75 78v50" stroke="#05d9e8"/>${[0, 1, 2, 3, 4].map(i => `<circle cx="${33 + i * 21}" cy="${58 + (i === 2 ? 0 : 6)}" r="3" fill="#f5ff3b" stroke="none"/>`).join('')}` },
+  ];
+  const grid = document.getElementById('items');
+  items.forEach((it, i) => {
+    const el = document.createElement('article');
+    el.className = 'item reveal';
+    el.style.transitionDelay = (i * 90) + 'ms';
+    el.innerHTML = `<span class="idx" aria-hidden="true">0${i + 1}</span><span class="tier">${it.tier}</span>
+      <div class="art"><svg viewBox="0 0 150 150" fill="none" stroke="#f4f1ea" stroke-width="1.6" aria-hidden="true">${it.svg}</svg></div>
+      <h3>${it.name}</h3><p>${it.desc}</p>
+      <div class="row"><span class="price">${it.price}</span><button class="add" data-name="${it.name}">Add to chair</button></div>`;
+    grid.appendChild(el);
+  });
+
+  // ---------- toast ----------
+  const toast = document.getElementById('toast'); let tt;
+  function say(msg) { toast.textContent = msg; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 2600); }
+  grid.addEventListener('click', e => { const b = e.target.closest('.add'); if (b) say(`${b.dataset.name} queued for chair 3`); });
+  document.getElementById('bookBtn').addEventListener('click', () => say('Chair 3 reserved · bring nothing but nerve'));
+
+  // ---------- manifesto word reveal ----------
+  const man = document.getElementById('manifesto');
+  const wrapWords = node => {
+    [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(w => {
+          if (!w.trim()) { frag.appendChild(document.createTextNode(w)); return; }
+          const s = document.createElement('span'); s.className = 'w'; s.textContent = w; frag.appendChild(s);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) { n.classList.add('w'); n.querySelectorAll('*').length || n.childNodes.length; }
+    });
+  };
+  wrapWords(man);
+  const words = [...man.querySelectorAll('.w')];
+  function lightWords() {
+    const r = man.getBoundingClientRect();
+    const p = Math.max(0, Math.min(1, (innerHeight * .85 - r.top) / (r.height + innerHeight * .25)));
+    const n = Math.round(p * words.length);
+    words.forEach((w, i) => w.classList.toggle('on', i < n));
+  }
+  if (!reduce) { addEventListener('scroll', lightWords, { passive: true }); lightWords(); } else words.forEach(w => w.classList.add('on'));
+
+  // ---------- cursor ----------
+  const cur = document.querySelector('.cursor');
+  if (matchMedia('(pointer:fine)').matches) {
+    addEventListener('pointermove', e => { cur.classList.add('live'); cur.style.transform = `translate(${e.clientX}px,${e.clientY}px) rotate(45deg)`; });
+    document.addEventListener('pointerover', e => cur.classList.toggle('big', !!e.target.closest('a,button')));
+  }
+
+  // ---------- reveals ----------
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
