@@ -1,6 +1,6 @@
-import * as C from './core.js?v=4';
-import { syncOnce, checkRepo } from './sync.js?v=4';
-import { flyTo } from './galaxy.js?v=4';
+import * as C from './core.js?v=5';
+import { syncOnce, checkRepo } from './sync.js?v=5';
+import { flyTo } from './galaxy.js?v=5';
 
 const $ = id => document.getElementById(id);
 const DB = 'pnl.data', CFG = 'pnl.sync';
@@ -29,7 +29,9 @@ function put(section, key, rec) {
   const old = db[section][key];
   db[section][key] = { ...rec, t: Math.max(Date.now(), (old?.t || 0) + 1) };
   store(); status(); queueSync();
+  if (!askedToKeep) { askedToKeep = true; navigator.storage?.persist?.().catch(() => {}); } // ask the browser not to clear it
 }
+let askedToKeep = false;
 
 let timer, syncing = false, again = false, lastSync = null, syncErr = '';
 function queueSync() { if (cfg) { clearTimeout(timer); timer = setTimeout(sync, 1500); } }
@@ -56,8 +58,9 @@ function status() {
   s.className = locked || !storeOk || syncErr ? 'bad' : '';
   s.textContent = locked ? 'Saved data can’t be read. Nothing will be saved.'
     : !storeOk ? 'This browser is blocking saving. Download a backup.'
-    : syncErr ? 'Sync problem' : !cfg ? 'Saved on this device' : syncing ? 'Syncing'
+    : syncErr ? 'Sync problem' : !cfg ? 'Saved on this device only' : syncing ? 'Syncing'
     : lastSync ? `Synced at ${lastSync.toLocaleTimeString('en-CA', { hour: 'numeric', minute: '2-digit' })}` : 'Saved on this device';
+  $('openSave').textContent = cfg ? 'Sync' : 'Set up sync'; $('openSave').classList.toggle('todo', !cfg);
   $('syncForm').hidden = !!cfg; $('syncOn').hidden = !cfg;
   if (cfg) $('syncInfo').textContent = syncErr || `Syncing with ${cfg.repo}. ${lastSync ? s.textContent : ''}`;
 }
@@ -129,10 +132,11 @@ function row(section, r, field, tag) {
   const del = el('button', { type: 'button', className: 'plain', textContent: 'Delete' });
   name.setAttribute('aria-label', 'Label'); amt.setAttribute('aria-label', `Amount for ${label}`); del.setAttribute('aria-label', `Delete ${label}`);
   const cur = () => db[section][r.id];
-  name.onchange = () => { put(section, r.id, { ...cur(), [field]: name.value.trim() }); renderTotals(); };
+  name.oninput = () => { put(section, r.id, { ...cur(), [field]: name.value.trim() }); renderTotals(); };
+  amt.oninput = () => { const c = C.parseMoney(amt.value); if (c) { put(section, r.id, { ...cur(), amt: c }); renderTotals(); } };
   amt.onchange = () => {
     const c = C.parseMoney(amt.value);
-    if (c) { put(section, r.id, { ...cur(), amt: c }); renderTotals(); } else toast('Enter an amount above zero, like 25.50. The old amount was kept.');
+    if (!c) toast('Enter an amount above zero, like 25.50. The old amount was kept.');
     amt.value = (cur().amt / 100).toFixed(2);
   };
   del.onclick = () => {
@@ -167,7 +171,9 @@ document.addEventListener('focusout', () => setTimeout(() => {
 
 /* ---------- moving around ---------- */
 function route(first) {
+  if (first !== true && location.hash.startsWith('#connect=')) { joinFromLink(); return; }
   const h = location.hash.slice(1);
+  if (first !== true) keepTyped();
   document.activeElement?.blur?.();
   view = C.validDay(h) ? { month: C.monthOf(h), day: h, goal: false } : /-goal$/.test(h) && C.validMonth(h.slice(0, 7)) ? { month: h.slice(0, 7), day: null, goal: true } : { month: C.validMonth(h) ? h : C.monthOf(today()), day: null };
   $('month').hidden = !!view.day || view.goal; $('day').hidden = !view.day; $('goal').hidden = !view.goal;
@@ -195,6 +201,27 @@ $('dPrev').onclick = () => { go(C.shiftDay(view.day, -1)); };
 $('dNext').onclick = () => { go(C.shiftDay(view.day, 1)); };
 
 /* ---------- adding ---------- */
+// An amount that was typed but not added yet is added when you leave, so it never gets lost.
+const DRAFT = 'pnl.draft', addForms = [...document.querySelectorAll('.side'), $('incForm')];
+const draftOf = f => f.id === 'incForm' ? { month: view.month, label: f.elements.name.value.trim(), text: f.amt.value }
+  : { day: view.day, type: f.dataset.type, label: f.src.value.trim(), text: f.amt.value };
+const drafts = () => addForms.filter(f => f.amt.value.trim() && (f.id === 'incForm' ? view.goal : view.day)).map(draftOf);
+function addRow(d, amt) {
+  const id = newId();
+  if (d.day) put('entries', id, { day: d.day, type: d.type, amt, src: d.label, at: Date.now() });
+  else put('incomes', id, { month: d.month, name: d.label, amt, at: Date.now() });
+  return id;
+}
+function saveDrafts() { try { const d = drafts(); d.length ? sessionStorage.setItem(DRAFT, JSON.stringify(d)) : sessionStorage.removeItem(DRAFT); } catch {} }
+function addDrafts(list) {
+  const done = [];
+  for (const d of list) { const amt = C.parseMoney(d.text); if (amt) done.push([d.day ? 'entries' : 'incomes', addRow(d, amt), amt]); }
+  try { sessionStorage.removeItem(DRAFT); } catch {}
+  if (done.length) toast(`Added ${done.map(x => C.money(x[2])).join(' and ')}`, () => { done.forEach(([s, id]) => put(s, id, { del: true })); renderAll(); });
+}
+function keepTyped() { const list = drafts(); addForms.forEach(f => f.reset()); addDrafts(list); }
+addForms.forEach(f => f.addEventListener('input', saveDrafts));
+addEventListener('pagehide', () => { keepTyped(); renderAll(); });
 function amountFrom(f) {
   const c = C.parseMoney(f.amt.value);
   f.querySelector('.err').textContent = c ? '' : 'Enter an amount above zero, like 25.50.';
@@ -204,14 +231,14 @@ function amountFrom(f) {
 document.querySelectorAll('.side').forEach(f => f.onsubmit = e => {
   e.preventDefault();
   const amt = amountFrom(f); if (!amt) return;
-  put('entries', newId(), { day: view.day, type: f.dataset.type, amt, src: f.src.value.trim(), at: Date.now() });
-  f.reset(); f.amt.focus(); renderLists(); renderTotals();
+  addRow(draftOf(f), amt);
+  f.reset(); saveDrafts(); f.amt.focus(); renderLists(); renderTotals();
 });
 $('incForm').onsubmit = e => {
   e.preventDefault();
   const f = e.target, amt = amountFrom(f); if (!amt) return;
-  put('incomes', newId(), { month: view.month, name: f.elements.name.value.trim(), amt, at: Date.now() });
-  f.reset(); f.elements.name.focus(); renderLists(); renderTotals();
+  addRow(draftOf(f), amt);
+  f.reset(); saveDrafts(); f.elements.name.focus(); renderLists(); renderTotals();
 };
 $('dNote').oninput = e => put('dayNotes', view.day, { value: e.target.value });
 $('mNote').oninput = e => put('monthNotes', view.month, { value: e.target.value });
@@ -249,6 +276,32 @@ $('goalForm').onsubmit = e => {
 };
 
 /* ---------- sync and backup ---------- */
+// The QR code holds this page's address plus the repo and token after the #, which browsers never send to a server.
+$('showQr').onclick = async () => {
+  const { default: qrcode } = await import('./qrcode.js?v=5');
+  const q = qrcode(0, 'L');
+  q.addData(`${location.origin}${location.pathname}#connect=${encodeURIComponent(`${cfg.repo}:${cfg.token}`)}`); q.make();
+  const n = q.getModuleCount(), px = 6, pad = 4, cv = $('qr'), g = cv.getContext('2d');
+  cv.width = cv.height = (n + pad * 2) * px;
+  g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.fillStyle = '#000';
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) g.fillRect((x + pad) * px, (y + pad) * px, px, px);
+  $('qrBox').hidden = false; $('qrBox').scrollIntoView({ block: 'nearest' });
+};
+$('saveDlg').addEventListener('close', () => { $('qrBox').hidden = true; $('qr').width = 0; });
+// Opening that link only fills in the form. Nothing is connected until you press the button.
+function joinFromLink() {
+  const m = /^#connect=(.+)$/.exec(location.hash);
+  if (!m) return;
+  history.replaceState(null, '', location.pathname); // take the token out of the address bar and history
+  let t = ''; try { t = decodeURIComponent(m[1]); } catch {}
+  const [repo, token] = t.split(':');
+  if (cfg) { $('saveDlg').showModal(); return; }
+  if (!token) return;
+  const f = $('syncForm').elements; f.repo.value = repo; f.token.value = token;
+  $('steps').hidden = true; $('joinMsg').hidden = false;
+  $('joinMsg').textContent = `Press “Start syncing” to connect this device to ${repo}. Only continue if that is your own repo.`;
+  $('saveDlg').showModal();
+}
 $('openSave').onclick = () => { $('fileMsg').textContent = ''; $('saveDlg').showModal(); };
 $('syncForm').onsubmit = async e => {
   e.preventDefault();
@@ -282,6 +335,7 @@ $('file').onchange = async e => {
 };
 
 addEventListener('storage', e => { if (e.key === DB && !locked) { db = C.merge(db, readStore()); renderAll(); } });
+setInterval(() => { if (cfg && !document.hidden && navigator.onLine) sync(); }, 30000); // pick up changes from other devices
 let seen = today();
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { if (cfg) sync(); return; }
@@ -291,4 +345,7 @@ document.addEventListener('visibilitychange', () => {
 
 db = readStore();
 try { cfg = JSON.parse(localStorage.getItem(CFG)); } catch {}
-route(true); status(); if (cfg) sync();
+const joining = location.hash.startsWith('#connect=');
+route(true); status(); if (joining) joinFromLink();
+try { const d = JSON.parse(sessionStorage.getItem(DRAFT)); if (d?.length) { addDrafts(d); renderAll(); } } catch {}
+ if (cfg) sync();

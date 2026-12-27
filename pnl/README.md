@@ -9,6 +9,7 @@ sync, they also go to `pnl.json` in a separate private repo of yours.
 - `sync.js`: reads and writes the private GitHub repo
 - `app.js`: the page
 - after changing a file, raise the `?v=` number in `index.html`, `app.js` and `sync.js` so browsers fetch it
+- `qrcode.js`: qrcode-generator 2.0.4 (MIT licence), draws the code that connects another device
 - `galaxy.js`: the moving background, using `three.min.js` (r128, MIT licence)
 
 The look follows `../01-orbit`.

@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
 <title>PNL</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffb46b' d='M2 2h13v28H2z'/%3E%3Cpath fill='%238b7bff' d='M17 2h13v28H17z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -17,7 +17,7 @@
   <a class="logo" href="#" id="home"><i></i>PNL</a>
   <p id="status" role="status"></p>
   <a class="pill" id="goalLink" href="#">Monthly goal</a>
-  <button type="button" class="plain" id="openSave">Sync<span class="wide"> and backup</span></button>
+  <button type="button" class="plain" id="openSave">Set up sync</button>
 </header>
 <noscript><p class="wrap">Turn on JavaScript to use this page.</p></noscript>
 
@@ -137,11 +137,12 @@
   <h2 id="saveDlgH">Sync and backup</h2>
   <form id="syncForm" novalidate>
     <h3>Sync with GitHub</h3>
-    <p>Your numbers go into a private repo that only you can open. Do this once on each device.</p>
-    <ol>
-      <li><a href="https://github.com/new?name=pnl-data&amp;visibility=private" target="_blank" rel="noopener">Create a private repo</a> called pnl-data.</li>
-      <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a token</a>. Choose “Only select repositories”, pick pnl-data, and set Contents to “Read and write”.</li>
-      <li>Paste the token here. It stays in this browser.</li>
+    <p>This makes your phone and laptop show the same numbers. They are kept in a private repo that only you can open.</p>
+    <p id="joinMsg" hidden></p>
+    <ol id="steps">
+      <li><a href="https://github.com/new?name=pnl-data&amp;visibility=private" target="_blank" rel="noopener">Create the private repo</a>. The name is filled in, so just press the green button.</li>
+      <li><a href="https://github.com/settings/personal-access-tokens/new?name=PNL&amp;description=Lets+my+PNL+site+save+its+numbers&amp;target_name=markei001&amp;expires_in=365&amp;contents=write" target="_blank" rel="noopener">Create a token</a>. Under Repository access choose “Only select repositories” and pick pnl-data. Contents should already say “Read and write”. Generate it and copy it.</li>
+      <li>Paste the token below. Then use the QR code that appears here to connect your phone.</li>
     </ol>
     <label>Private repo<input name="repo" value="markei001/pnl-data" autocomplete="off" spellcheck="false"></label>
     <label>Token<input name="token" type="password" autocomplete="off"></label>
@@ -151,7 +152,8 @@
   <div id="syncOn" hidden>
     <h3>Sync with GitHub</h3>
     <p id="syncInfo"></p>
-    <div class="acts"><button type="button" id="syncNow">Sync now</button><button type="button" class="plain" id="syncOff">Stop syncing on this device</button></div>
+    <div class="acts"><button type="button" id="showQr">Connect another device</button><button type="button" class="plain" id="syncNow">Sync now</button><button type="button" class="plain" id="syncOff">Stop syncing on this device</button></div>
+    <div id="qrBox" hidden><p>Scan this with your phone’s camera, open the link and press “Start syncing”. Don’t share it, because it gives access to your numbers.</p><canvas id="qr" role="img" aria-label="QR code that connects another device"></canvas></div>
   </div>
   <h3>Backup file</h3>
   <p>Restoring a backup adds to what is here. If both have the same item, the newest one stays.</p>
@@ -163,6 +165,6 @@
 
 <div id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
 <script src="three.min.js"></script>
-<script type="module" src="app.js?v=4"></script>
+<script type="module" src="app.js?v=5"></script>
 </body>
 </html>
