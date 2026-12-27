@@ -1,6 +1,6 @@
-import * as C from './core.js';
-import { syncOnce, checkRepo } from './sync.js';
-import { flyTo } from './galaxy.js';
+import * as C from './core.js?v=3';
+import { syncOnce, checkRepo } from './sync.js?v=3';
+import { flyTo } from './galaxy.js?v=3';
 
 const $ = id => document.getElementById(id);
 const DB = 'pnl.data', CFG = 'pnl.sync';
@@ -83,11 +83,19 @@ function paceText(s) {
 }
 function leftText(s) { return s.left > 0 ? [C.money(s.left), 'left to reach the goal'] : [C.money(-s.left), s.left ? 'over the goal' : 'left to reach the goal']; }
 
+function renderGoal(s, amt, label, pct) {
+  $('goalH').textContent = `${nice(view.month, { month: 'long' })} goal`;
+  $('gLeft').textContent = amt; $('gPace').textContent = s.left > 0 ? `${label}. ${paceText(s)}.` : `${label}.`;
+  $('gMeter').firstElementChild.style.width = pct + '%';
+  $('gMeter').setAttribute('aria-valuenow', Math.floor(pct));
+  $('gGoal').textContent = C.money(s.goal); setMoney($('gNet'), s.net, { sign: true }); $('gOther').textContent = C.money(s.other, { sign: true });
+}
 function renderTotals() {
   const now = today(), s = C.monthStats(db, view.month, now);
   const [amt, label] = leftText(s);
   const pct = s.goal ? Math.max(0, Math.min(100, s.total / s.goal * 100)) : 100;
   flyTo(pct / 100);
+  renderGoal(s, amt, label, pct);
   if (view.day) {
     const t = C.sum(C.dayEntries(db, view.day));
     setMoney($('dNet'), t.net, { sign: true });
@@ -96,11 +104,6 @@ function renderTotals() {
     $('dLeft').textContent = amt; $('dPace').textContent = s.left > 0 ? paceText(s) : '';
     return;
   }
-  $('gLeft').textContent = amt; $('gPace').textContent = s.left > 0 ? `${label}. ${paceText(s)}.` : `${label}.`;
-  $('gMeter').firstElementChild.style.width = pct + '%';
-  $('gMeter').setAttribute('aria-valuenow', Math.floor(pct));
-  $('gGoal').textContent = C.money(s.goal); setMoney($('gNet'), s.net, { sign: true }); $('gOther').textContent = C.money(s.other, { sign: true });
-
   $('mEye').textContent = view.month === C.monthOf(now) ? `Day ${+now.slice(8)} of ${C.daysIn(view.month)}` : `${C.daysIn(view.month)} days`;
   const most = Math.max(1, ...Object.values(s.days).map(Math.abs));
   const first = new Date(+view.month.slice(0, 4), +view.month.slice(5) - 1, 1).getDay();
@@ -166,6 +169,7 @@ document.addEventListener('focusout', () => setTimeout(() => {
 function route(first) {
   const h = location.hash.slice(1);
   document.activeElement?.blur?.();
+  if ($('goal').matches(':popover-open')) $('goal').hidePopover();
   view = C.validDay(h) ? { month: C.monthOf(h), day: h } : { month: C.validMonth(h) ? h : C.monthOf(today()), day: null };
   $('month').hidden = !!view.day; $('day').hidden = !view.day; waiting = false;
   document.querySelectorAll('main .err').forEach(e => e.textContent = '');
@@ -236,7 +240,7 @@ $('goalForm').onsubmit = e => {
   put('settings', 'goal', { value: { first: f.first.value, base, step } });
   if (own !== undefined) put('monthGoals', view.month, { value: own });
   else if (db.monthGoals[view.month]) put('monthGoals', view.month, { del: true });
-  $('goalDlg').close(); renderTotals();
+  $('goalDlg').close(); renderTotals(); $('goal').showPopover();
 };
 
 /* ---------- sync and backup ---------- */

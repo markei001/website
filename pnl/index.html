@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
 <title>PNL</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffb46b' d='M2 2h13v28H2z'/%3E%3Cpath fill='%238b7bff' d='M17 2h13v28H17z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -16,8 +16,21 @@
 <header class="bar">
   <a class="logo" href="#" id="home"><i></i>PNL</a>
   <p id="status" role="status"></p>
-  <button type="button" class="plain" id="openSave">Sync and backup</button>
+  <button type="button" class="plain" popovertarget="goal">Monthly goal</button>
+  <button type="button" class="plain" id="openSave">Sync<span class="wide"> and backup</span></button>
 </header>
+<section class="goal" id="goal" popover aria-labelledby="goalH">
+  <div class="row"><h2 id="goalH"></h2><button type="button" class="plain" id="openGoal">Change goal</button></div>
+  <p class="big" id="gLeft"></p>
+  <p class="under" id="gPace"></p>
+  <div class="meter" id="gMeter" role="progressbar" aria-label="Goal reached" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+  <dl class="sums">
+    <div><dt>Goal</dt><dd id="gGoal"></dd></div>
+    <div><dt>Daily profit and loss</dt><dd id="gNet"></dd></div>
+    <div><dt>Other incomes</dt><dd id="gOther"></dd></div>
+  </dl>
+</section>
+
 <noscript><p class="wrap">Turn on JavaScript to use this page.</p></noscript>
 
 <main id="month" class="wrap month" hidden>
@@ -29,18 +42,6 @@
     </nav></div>
     <h1 id="mTitle" tabindex="-1"></h1>
   </div>
-
-  <section class="goal panel" aria-labelledby="goalH">
-    <div class="row"><h2 id="goalH">Monthly goal</h2><button type="button" class="plain" id="openGoal">Change goal</button></div>
-    <p class="big" id="gLeft"></p>
-    <p class="under" id="gPace"></p>
-    <div class="meter" id="gMeter" role="progressbar" aria-label="Goal reached" aria-valuemin="0" aria-valuemax="100"><i></i></div>
-    <dl class="sums">
-      <div><dt>Goal</dt><dd id="gGoal"></dd></div>
-      <div><dt>Daily profit and loss</dt><dd id="gNet"></dd></div>
-      <div><dt>Other incomes</dt><dd id="gOther"></dd></div>
-    </dl>
-  </section>
 
   <section class="cal" aria-label="Days of the month">
     <div class="week" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
@@ -148,6 +149,6 @@
 
 <div id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
 <script src="three.min.js"></script>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=3"></script>
 </body>
 </html>
