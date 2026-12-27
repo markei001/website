@@ -1,5 +1,6 @@
 import * as C from './core.js';
 import { syncOnce, checkRepo } from './sync.js';
+import { flyTo } from './galaxy.js';
 
 const $ = id => document.getElementById(id);
 const DB = 'pnl.data', CFG = 'pnl.sync';
@@ -62,6 +63,18 @@ function status() {
 }
 
 /* ---------- drawing ---------- */
+// Big two-line title: letters rise in, and the second line gets the amber to violet gradient.
+function bigTitle(node, a, b) {
+  let i = 0;
+  const line = (t, cls) => el('span', { className: 'line ' + cls }, ...[...t].map((c, k) => {
+    const s = el('span', { className: 'ch', textContent: c });
+    s.style.setProperty('--i', i++); s.style.setProperty('--n', t.length); s.style.setProperty('--k', t.length > 1 ? k / (t.length - 1) : 0);
+    return s;
+  }));
+  const art = el('span', {}, line(a, ''), line(b, 'hot'));
+  art.setAttribute('aria-hidden', 'true');
+  node.replaceChildren(el('span', { className: 'vh', textContent: `${a} ${b}` }), art);
+}
 const setMoney = (node, c, opt) => { node.textContent = C.money(c, opt); node.classList.toggle('neg', c < 0); };
 function paceText(s) {
   if (s.left <= 0) return 'Goal reached';
@@ -73,6 +86,8 @@ function leftText(s) { return s.left > 0 ? [C.money(s.left), 'left to reach the 
 function renderTotals() {
   const now = today(), s = C.monthStats(db, view.month, now);
   const [amt, label] = leftText(s);
+  const pct = s.goal ? Math.max(0, Math.min(100, s.total / s.goal * 100)) : 100;
+  flyTo(pct / 100);
   if (view.day) {
     const t = C.sum(C.dayEntries(db, view.day));
     setMoney($('dNet'), t.net, { sign: true });
@@ -82,11 +97,12 @@ function renderTotals() {
     return;
   }
   $('gLeft').textContent = amt; $('gPace').textContent = s.left > 0 ? `${label}. ${paceText(s)}.` : `${label}.`;
-  const pct = s.goal ? Math.max(0, Math.min(100, s.total / s.goal * 100)) : 100;
   $('gMeter').firstElementChild.style.width = pct + '%';
   $('gMeter').setAttribute('aria-valuenow', Math.floor(pct));
   $('gGoal').textContent = C.money(s.goal); setMoney($('gNet'), s.net, { sign: true }); $('gOther').textContent = C.money(s.other, { sign: true });
 
+  $('mEye').textContent = view.month === C.monthOf(now) ? `Day ${+now.slice(8)} of ${C.daysIn(view.month)}` : `${C.daysIn(view.month)} days`;
+  const most = Math.max(1, ...Object.values(s.days).map(Math.abs));
   const first = new Date(+view.month.slice(0, 4), +view.month.slice(5) - 1, 1).getDay();
   $('days').replaceChildren(...Array.from({ length: C.daysIn(view.month) }, (_, i) => {
     const key = `${view.month}-${String(i + 1).padStart(2, '0')}`, has = key in s.days, v = s.days[key];
@@ -94,6 +110,7 @@ function renderTotals() {
       el('span', { textContent: i + 1 }), el('b', { textContent: has ? C.shortMoney(v) || '0' : '' }));
     a.setAttribute('aria-label', `${nice(key, { month: 'long', day: 'numeric' })}, ${has ? C.money(v, { sign: true }) : 'nothing added'}`);
     if (key === now) a.setAttribute('aria-current', 'date');
+    if (v) { const o = el('i', { className: 'orb' }); o.style.setProperty('--s', Math.sqrt(Math.abs(v) / most)); a.prepend(o); }
     if (!i) a.style.gridColumnStart = first + 1;
     return a;
   }));
@@ -154,10 +171,10 @@ function route(first) {
   document.querySelectorAll('main .err').forEach(e => e.textContent = '');
   document.querySelectorAll('main form').forEach(f => f.reset());
   if (view.day) {
-    $('dTitle').textContent = nice(view.day, { month: 'long', day: 'numeric' }); $('dWeek').textContent = nice(view.day, { weekday: 'long' });
+    bigTitle($('dTitle'), nice(view.day, { month: 'long' }), view.day.slice(8).replace(/^0/, '')); $('dWeek').textContent = nice(view.day, { weekday: 'long' });
     $('dBack').textContent = 'Back to ' + monthName(view.month); $('dBack').href = '#' + view.month;
     document.title = nice(view.day, { month: 'short', day: 'numeric' }) + ' | PNL';
-  } else { $('mTitle').textContent = monthName(view.month); document.title = monthName(view.month) + ' | PNL'; }
+  } else { bigTitle($('mTitle'), nice(view.month, { month: 'long' }), view.month.slice(0, 4)); document.title = monthName(view.month) + ' | PNL'; }
   renderAll();
   if (first !== true) { scrollTo(0, 0); $(view.day ? 'dTitle' : 'mTitle').focus({ preventScroll: true }); }
 }

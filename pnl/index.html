@@ -7,12 +7,14 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
 <title>PNL</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2314211a' d='M2 2h13v28H2z'/%3E%3Cpath fill='%23b9221a' d='M17 2h13v28H17z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffb46b' d='M2 2h13v28H2z'/%3E%3Cpath fill='%238b7bff' d='M17 2h13v28H17z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="vignette"></div>
 <header class="bar">
-  <a class="logo" href="#" id="home">PNL</a>
+  <a class="logo" href="#" id="home"><i></i>PNL</a>
   <p id="status" role="status"></p>
   <button type="button" class="plain" id="openSave">Sync and backup</button>
 </header>
@@ -20,14 +22,15 @@
 
 <main id="month" class="wrap month" hidden>
   <div class="title">
-    <h1 id="mTitle" tabindex="-1"></h1>
+    <div class="top"><p class="eyebrow" id="mEye"></p>
     <nav aria-label="Change month">
       <button type="button" class="step" id="mPrev" aria-label="Previous month">‹</button>
       <button type="button" class="step" id="mNext" aria-label="Next month">›</button>
-    </nav>
+    </nav></div>
+    <h1 id="mTitle" tabindex="-1"></h1>
   </div>
 
-  <section class="goal" aria-labelledby="goalH">
+  <section class="goal panel" aria-labelledby="goalH">
     <div class="row"><h2 id="goalH">Monthly goal</h2><button type="button" class="plain" id="openGoal">Change goal</button></div>
     <p class="big" id="gLeft"></p>
     <p class="under" id="gPace"></p>
@@ -42,11 +45,11 @@
   <section class="cal" aria-label="Days of the month">
     <div class="week" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
     <div class="days" id="days"></div>
-    <p class="key"><span class="k p"></span>In the black<span class="k l"></span>In the red</p>
+    <p class="key"><i class="orb warm"></i>Profit<i class="orb cold"></i>Loss</p>
   </section>
 
   <div class="log">
-    <section>
+    <section class="panel">
       <h2>Other incomes</h2>
       <ul class="list" id="incomes"></ul>
       <form class="add" id="incForm" novalidate>
@@ -56,11 +59,11 @@
         <p class="err" role="alert"></p>
       </form>
     </section>
-    <section id="srcBox">
+    <section class="panel" id="srcBox">
       <h2>Where it came from</h2>
       <dl class="sums" id="sources"></dl>
     </section>
-    <section>
+    <section class="panel">
       <h2><label for="mNote">What I did this month</label></h2>
       <textarea id="mNote" rows="5" maxlength="5000"></textarea>
     </section>
@@ -68,34 +71,34 @@
 </main>
 
 <main id="day" class="wrap day" hidden>
-  <div class="title">
-    <a class="back" id="dBack" href="#"></a>
+  <div class="title"><div class="top">
+    <a class="pill" id="dBack" href="#"></a>
     <nav aria-label="Change day">
       <button type="button" class="step" id="dPrev" aria-label="Previous day">‹</button>
       <button type="button" class="step" id="dNext" aria-label="Next day">›</button>
     </nav>
-  </div>
+  </div></div>
   <div class="head">
-    <div><p id="dWeek"></p><h1 id="dTitle" tabindex="-1"></h1></div>
+    <div><p class="eyebrow" id="dWeek"></p><h1 id="dTitle" tabindex="-1"></h1></div>
     <p class="net"><span>PNL</span><b id="dNet"></b></p>
   </div>
   <div class="pl">
-    <form class="side p" data-type="profit" novalidate>
-      <h2>Profit</h2><p class="tot" id="dProfit"></p>
+    <form class="side panel p" data-type="profit" novalidate>
+      <i class="orb warm"></i><h2>Profit</h2><p class="tot" id="dProfit"></p>
       <input name="amt" class="amt" aria-label="Profit amount" placeholder="0.00" inputmode="decimal" autocomplete="off">
       <input name="src" aria-label="What the profit was from" placeholder="From what?" list="srcs" maxlength="60" autocomplete="off">
       <button>Add profit</button><p class="err" role="alert"></p>
     </form>
-    <form class="side l" data-type="loss" novalidate>
-      <h2>Loss</h2><p class="tot" id="dLoss"></p>
+    <form class="side panel l" data-type="loss" novalidate>
+      <i class="orb cold"></i><h2>Loss</h2><p class="tot" id="dLoss"></p>
       <input name="amt" class="amt" aria-label="Loss amount" placeholder="0.00" inputmode="decimal" autocomplete="off">
       <input name="src" aria-label="What the loss was from" placeholder="From what?" list="srcs" maxlength="60" autocomplete="off">
       <button>Add loss</button><p class="err" role="alert"></p>
     </form>
     <datalist id="srcs"></datalist>
   </div>
-  <p class="toGo"><span id="dLeftL"></span><b id="dLeft"></b><small id="dPace"></small></p>
-  <section class="details">
+  <p class="toGo panel"><span id="dLeftL"></span><b id="dLeft"></b><small id="dPace"></small></p>
+  <section class="details panel">
     <h2>Details</h2>
     <ul class="list" id="entries"></ul>
     <label for="dNote">Notes for this day</label>
@@ -144,6 +147,7 @@
 </dialog>
 
 <div id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
+<script src="three.min.js"></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>

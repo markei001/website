@@ -8,6 +8,9 @@ sync, they also go to `pnl.json` in a separate private repo of yours.
 - `core.js`: money, goals, totals and merging
 - `sync.js`: reads and writes the private GitHub repo
 - `app.js`: the page
+- `galaxy.js`: the moving background, using `three.min.js` (r128, MIT licence)
+
+The look follows `../01-orbit`.
 
 The starting goal plan (first month, amount, monthly increase) is `DEFAULT_GOAL` in `core.js`. You can
 change it on the page with "Change goal".
