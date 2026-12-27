@@ -1,0 +1,13 @@
+# PNL
+
+A daily profit and loss tracker with a monthly goal. Plain HTML, CSS and JavaScript, with nothing to build.
+
+This repo is public, so **no amounts are stored in it**. Numbers are saved in the browser. If you turn on
+sync, they also go to `pnl.json` in a separate private repo of yours.
+
+- `core.js`: money, goals, totals and merging
+- `sync.js`: reads and writes the private GitHub repo
+- `app.js`: the page
+
+The starting goal plan (first month, amount, monthly increase) is `DEFAULT_GOAL` in `core.js`. You can
+change it on the page with "Change goal".

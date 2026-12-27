@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>PNL</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2314211a' d='M2 2h13v28H2z'/%3E%3Cpath fill='%23b9221a' d='M17 2h13v28H17z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="#" id="home">PNL</a>
+  <p id="status" role="status"></p>
+  <button type="button" class="plain" id="openSave">Sync and backup</button>
+</header>
+<noscript><p class="wrap">Turn on JavaScript to use this page.</p></noscript>
+
+<main id="month" class="wrap month" hidden>
+  <div class="title">
+    <h1 id="mTitle" tabindex="-1"></h1>
+    <nav aria-label="Change month">
+      <button type="button" class="step" id="mPrev" aria-label="Previous month">‹</button>
+      <button type="button" class="step" id="mNext" aria-label="Next month">›</button>
+    </nav>
+  </div>
+
+  <section class="goal" aria-labelledby="goalH">
+    <div class="row"><h2 id="goalH">Monthly goal</h2><button type="button" class="plain" id="openGoal">Change goal</button></div>
+    <p class="big" id="gLeft"></p>
+    <p class="under" id="gPace"></p>
+    <div class="meter" id="gMeter" role="progressbar" aria-label="Goal reached" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+    <dl class="sums">
+      <div><dt>Goal</dt><dd id="gGoal"></dd></div>
+      <div><dt>Daily profit and loss</dt><dd id="gNet"></dd></div>
+      <div><dt>Other incomes</dt><dd id="gOther"></dd></div>
+    </dl>
+  </section>
+
+  <section class="cal" aria-label="Days of the month">
+    <div class="week" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+    <div class="days" id="days"></div>
+    <p class="key"><span class="k p"></span>In the black<span class="k l"></span>In the red</p>
+  </section>
+
+  <div class="log">
+    <section>
+      <h2>Other incomes</h2>
+      <ul class="list" id="incomes"></ul>
+      <form class="add" id="incForm" novalidate>
+        <input name="name" aria-label="Income name" placeholder="Paycheque" maxlength="60" autocomplete="off">
+        <input name="amt" class="amt" aria-label="Income amount" placeholder="0.00" inputmode="decimal" autocomplete="off">
+        <button>Add income</button>
+        <p class="err" role="alert"></p>
+      </form>
+    </section>
+    <section id="srcBox">
+      <h2>Where it came from</h2>
+      <dl class="sums" id="sources"></dl>
+    </section>
+    <section>
+      <h2><label for="mNote">What I did this month</label></h2>
+      <textarea id="mNote" rows="5" maxlength="5000"></textarea>
+    </section>
+  </div>
+</main>
+
+<main id="day" class="wrap day" hidden>
+  <div class="title">
+    <a class="back" id="dBack" href="#"></a>
+    <nav aria-label="Change day">
+      <button type="button" class="step" id="dPrev" aria-label="Previous day">‹</button>
+      <button type="button" class="step" id="dNext" aria-label="Next day">›</button>
+    </nav>
+  </div>
+  <div class="head">
+    <div><p id="dWeek"></p><h1 id="dTitle" tabindex="-1"></h1></div>
+    <p class="net"><span>PNL</span><b id="dNet"></b></p>
+  </div>
+  <div class="pl">
+    <form class="side p" data-type="profit" novalidate>
+      <h2>Profit</h2><p class="tot" id="dProfit"></p>
+      <input name="amt" class="amt" aria-label="Profit amount" placeholder="0.00" inputmode="decimal" autocomplete="off">
+      <input name="src" aria-label="What the profit was from" placeholder="From what?" list="srcs" maxlength="60" autocomplete="off">
+      <button>Add profit</button><p class="err" role="alert"></p>
+    </form>
+    <form class="side l" data-type="loss" novalidate>
+      <h2>Loss</h2><p class="tot" id="dLoss"></p>
+      <input name="amt" class="amt" aria-label="Loss amount" placeholder="0.00" inputmode="decimal" autocomplete="off">
+      <input name="src" aria-label="What the loss was from" placeholder="From what?" list="srcs" maxlength="60" autocomplete="off">
+      <button>Add loss</button><p class="err" role="alert"></p>
+    </form>
+    <datalist id="srcs"></datalist>
+  </div>
+  <p class="toGo"><span id="dLeftL"></span><b id="dLeft"></b><small id="dPace"></small></p>
+  <section class="details">
+    <h2>Details</h2>
+    <ul class="list" id="entries"></ul>
+    <label for="dNote">Notes for this day</label>
+    <textarea id="dNote" rows="4" maxlength="5000"></textarea>
+  </section>
+</main>
+
+<dialog id="goalDlg" aria-labelledby="goalDlgH">
+  <form id="goalForm" novalidate>
+    <h2 id="goalDlgH">Change goal</h2>
+    <label>First month<input type="month" name="first" required></label>
+    <label>Goal in the first month<input name="base" class="amt" inputmode="decimal"></label>
+    <label>Add this much every month after<input name="step" class="amt" inputmode="decimal"></label>
+    <label><span id="ownL"></span><input name="own" class="amt" inputmode="decimal" placeholder="Leave empty to follow the plan"></label>
+    <p class="err" role="alert"></p>
+    <div class="acts"><button>Save goal</button><button type="button" class="plain" data-close>Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog id="saveDlg" aria-labelledby="saveDlgH">
+  <h2 id="saveDlgH">Sync and backup</h2>
+  <form id="syncForm" novalidate>
+    <h3>Sync with GitHub</h3>
+    <p>Your numbers go into a private repo that only you can open. Do this once on each device.</p>
+    <ol>
+      <li><a href="https://github.com/new?name=pnl-data&amp;visibility=private" target="_blank" rel="noopener">Create a private repo</a> called pnl-data.</li>
+      <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a token</a>. Choose “Only select repositories”, pick pnl-data, and set Contents to “Read and write”.</li>
+      <li>Paste the token here. It stays in this browser.</li>
+    </ol>
+    <label>Private repo<input name="repo" value="markei001/pnl-data" autocomplete="off" spellcheck="false"></label>
+    <label>Token<input name="token" type="password" autocomplete="off"></label>
+    <p class="err" role="alert"></p>
+    <button>Start syncing</button>
+  </form>
+  <div id="syncOn" hidden>
+    <h3>Sync with GitHub</h3>
+    <p id="syncInfo"></p>
+    <div class="acts"><button type="button" id="syncNow">Sync now</button><button type="button" class="plain" id="syncOff">Stop syncing on this device</button></div>
+  </div>
+  <h3>Backup file</h3>
+  <p>Restoring a backup adds to what is here. If both have the same item, the newest one stays.</p>
+  <div class="acts"><button type="button" id="export">Download backup</button><button type="button" id="import">Restore backup</button></div>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+  <p id="fileMsg" role="status"></p>
+  <div class="acts end"><button type="button" class="plain" data-close>Close</button></div>
+</dialog>
+
+<div id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
