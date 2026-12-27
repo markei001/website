@@ -1,6 +1,6 @@
-import * as C from './core.js?v=3';
-import { syncOnce, checkRepo } from './sync.js?v=3';
-import { flyTo } from './galaxy.js?v=3';
+import * as C from './core.js?v=4';
+import { syncOnce, checkRepo } from './sync.js?v=4';
+import { flyTo } from './galaxy.js?v=4';
 
 const $ = id => document.getElementById(id);
 const DB = 'pnl.data', CFG = 'pnl.sync';
@@ -84,8 +84,8 @@ function paceText(s) {
 function leftText(s) { return s.left > 0 ? [C.money(s.left), 'left to reach the goal'] : [C.money(-s.left), s.left ? 'over the goal' : 'left to reach the goal']; }
 
 function renderGoal(s, amt, label, pct) {
-  $('goalH').textContent = `${nice(view.month, { month: 'long' })} goal`;
-  $('gLeft').textContent = amt; $('gPace').textContent = s.left > 0 ? `${label}. ${paceText(s)}.` : `${label}.`;
+  $('goalH').textContent = s.left > 0 ? 'Left to earn' : 'Goal reached';
+  $('gLeft').textContent = amt; $('gPace').textContent = s.left > 0 ? `${paceText(s)}.` : `${label}.`;
   $('gMeter').firstElementChild.style.width = pct + '%';
   $('gMeter').setAttribute('aria-valuenow', Math.floor(pct));
   $('gGoal').textContent = C.money(s.goal); setMoney($('gNet'), s.net, { sign: true }); $('gOther').textContent = C.money(s.other, { sign: true });
@@ -169,23 +169,28 @@ document.addEventListener('focusout', () => setTimeout(() => {
 function route(first) {
   const h = location.hash.slice(1);
   document.activeElement?.blur?.();
-  if ($('goal').matches(':popover-open')) $('goal').hidePopover();
-  view = C.validDay(h) ? { month: C.monthOf(h), day: h } : { month: C.validMonth(h) ? h : C.monthOf(today()), day: null };
-  $('month').hidden = !!view.day; $('day').hidden = !view.day; waiting = false;
+  view = C.validDay(h) ? { month: C.monthOf(h), day: h, goal: false } : /-goal$/.test(h) && C.validMonth(h.slice(0, 7)) ? { month: h.slice(0, 7), day: null, goal: true } : { month: C.validMonth(h) ? h : C.monthOf(today()), day: null };
+  $('month').hidden = !!view.day || view.goal; $('day').hidden = !view.day; $('goal').hidden = !view.goal;
+  $('goalLink').href = `#${view.month}-goal`; view.goal ? $('goalLink').setAttribute('aria-current', 'page') : $('goalLink').removeAttribute('aria-current'); $('gBack').href = '#' + view.month; waiting = false;
   document.querySelectorAll('main .err').forEach(e => e.textContent = '');
   document.querySelectorAll('main form').forEach(f => f.reset());
   if (view.day) {
     bigTitle($('dTitle'), nice(view.day, { month: 'long' }), view.day.slice(8).replace(/^0/, '')); $('dWeek').textContent = nice(view.day, { weekday: 'long' });
     $('dBack').textContent = 'Back to ' + monthName(view.month); $('dBack').href = '#' + view.month;
     document.title = nice(view.day, { month: 'short', day: 'numeric' }) + ' | PNL';
+  } else if (view.goal) {
+    bigTitle($('gTitle'), nice(view.month, { month: 'long' }), 'goal');
+    document.title = `${monthName(view.month)} goal | PNL`;
   } else { bigTitle($('mTitle'), nice(view.month, { month: 'long' }), view.month.slice(0, 4)); document.title = monthName(view.month) + ' | PNL'; }
   renderAll();
-  if (first !== true) { scrollTo(0, 0); $(view.day ? 'dTitle' : 'mTitle').focus({ preventScroll: true }); }
+  if (first !== true) { scrollTo(0, 0); $(view.day ? 'dTitle' : view.goal ? 'gTitle' : 'mTitle').focus({ preventScroll: true }); }
 }
 addEventListener('hashchange', route);
 const go = h => { location.hash = h; };
 $('mPrev').onclick = () => { go(C.shiftMonth(view.month, -1)); };
 $('mNext').onclick = () => { go(C.shiftMonth(view.month, 1)); };
+$('gPrev').onclick = () => { go(C.shiftMonth(view.month, -1) + '-goal'); };
+$('gNext').onclick = () => { go(C.shiftMonth(view.month, 1) + '-goal'); };
 $('dPrev').onclick = () => { go(C.shiftDay(view.day, -1)); };
 $('dNext').onclick = () => { go(C.shiftDay(view.day, 1)); };
 
@@ -240,7 +245,7 @@ $('goalForm').onsubmit = e => {
   put('settings', 'goal', { value: { first: f.first.value, base, step } });
   if (own !== undefined) put('monthGoals', view.month, { value: own });
   else if (db.monthGoals[view.month]) put('monthGoals', view.month, { del: true });
-  $('goalDlg').close(); renderTotals(); $('goal').showPopover();
+  $('goalDlg').close(); renderTotals();
 };
 
 /* ---------- sync and backup ---------- */

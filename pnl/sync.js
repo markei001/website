@@ -1,5 +1,5 @@
 // Saves the numbers as one file in a private GitHub repo.
-import { merge, canon, readDb, emptyDb } from './core.js?v=3';
+import { merge, canon, readDb, emptyDb } from './core.js?v=4';
 const enc = s => { let b = ''; for (const x of new TextEncoder().encode(s)) b += String.fromCharCode(x); return btoa(b); };
 const dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0)));
 
